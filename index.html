@@ -3,294 +3,228 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mürekkep — Kreatif Ajans</title>
+
+<!-- ===== SEO: temel ===== -->
+<title>Pikselmikser — Kreatif Dijital Ajans | İstanbul</title>
+<meta name="description" content="Pikselmikser; kurumsal kimlik, kreatif tasarım, dijital reklam, prodüksiyon ve sosyal medyayı tek ekipte toplayan İstanbul merkezli kreatif ajans. Projeni anlat, iki gün içinde dönelim.">
+<link rel="canonical" href="https://pikselmikser.com/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#FF5C00">
+
+<!-- ===== SEO: paylaşım kartları ===== -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Pikselmikser">
+<meta property="og:title" content="Pikselmikser — Kreatif Dijital Ajans">
+<meta property="og:description" content="Kurumsal kimlikten kampanyaya, prodüksiyondan sosyal medyaya. Tek ekip, beş disiplin.">
+<meta property="og:url" content="https://pikselmikser.com/">
+<meta property="og:image" content="https://pikselmikser.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pikselmikser — Kreatif Dijital Ajans">
+<meta name="twitter:description" content="Kurumsal kimlikten kampanyaya, prodüksiyondan sosyal medyaya. Tek ekip, beş disiplin.">
+<meta name="twitter:image" content="https://pikselmikser.com/og.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%230A0A0A'/%3E%3Crect x='1' y='1' width='2' height='2' fill='%23FF5C00'/%3E%3Crect x='5' y='1' width='2' height='2' fill='%23FF9E3D'/%3E%3Crect x='3' y='3' width='2' height='2' fill='%23FF5C00'/%3E%3Crect x='1' y='5' width='2' height='2' fill='%23FF9E3D'/%3E%3Crect x='5' y='5' width='2' height='2' fill='%23FF5C00'/%3E%3C/svg%3E">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400;500;600&family=Azeret+Mono:wght@400;500&display=swap&subset=latin,latin-ext" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
 <style>
 :root{
-  --paper:#EDEBE4;
-  --ink:#141320;
-  --blue:#1F2BE0;
-  --pink:#FF3C7E;
-  --yellow:#FFD22E;
-  --mint:#12D8A0;
+  --orange:#FF5C00;
+  --warm:#FF9E3D;
+  --black:#0A0A0A;
+  --white:#FFFFFF;
+  --smoke:#F2F1EF;
 
-  --display:"Bricolage Grotesque","Arial Black",sans-serif;
-  --body:"Instrument Sans",-apple-system,Segoe UI,sans-serif;
-  --mono:"Azeret Mono",ui-monospace,monospace;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"Inter",-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
 
-  --pad:clamp(20px,5vw,72px);
+  --u:8px;                        /* piksel birimi — her ölçü bunun katı */
+  --pad:clamp(16px,5vw,64px);
 }
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  margin:0;
-  background:var(--paper);
-  color:var(--ink);
-  font-family:var(--body);
-  font-size:17px;
-  line-height:1.55;
+  margin:0;background:var(--white);color:var(--black);
+  font-family:var(--body);font-size:17px;line-height:1.6;
   -webkit-font-smoothing:antialiased;
 }
-img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--display);font-weight:900;font-stretch:112%;letter-spacing:-.035em;line-height:.94;margin:0}
+p{margin:0}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+::selection{background:var(--orange);color:var(--white)}
 
-.eyebrow{
-  font-family:var(--mono);
-  font-size:12px;
-  letter-spacing:.14em;
-  text-transform:uppercase;
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.notch{
+  clip-path:polygon(
+    0 8px, 8px 8px, 8px 0,
+    calc(100% - 8px) 0, calc(100% - 8px) 8px, 100% 8px,
+    100% calc(100% - 8px), calc(100% - 8px) calc(100% - 8px), calc(100% - 8px) 100%,
+    8px 100%, 8px calc(100% - 8px), 0 calc(100% - 8px));
 }
+
+/* ---------- BUTON ---------- */
+.btn{
+  display:inline-block;text-decoration:none;cursor:pointer;
+  font-family:var(--mono);font-size:13px;font-weight:500;
+  letter-spacing:.1em;text-transform:uppercase;
+  padding:16px 24px;border:none;
+  transition:transform .12s steps(2),box-shadow .12s steps(2);
+}
+.btn--orange{background:var(--orange);color:var(--white);box-shadow:6px 6px 0 var(--black)}
+.btn--white{background:var(--white);color:var(--black);box-shadow:6px 6px 0 var(--orange)}
+.btn--black{background:var(--black);color:var(--white);box-shadow:6px 6px 0 var(--warm)}
+.btn:hover{transform:translate(3px,3px)}
+.btn--orange:hover{box-shadow:3px 3px 0 var(--black)}
+.btn--white:hover{box-shadow:3px 3px 0 var(--orange)}
+.btn--black:hover{box-shadow:3px 3px 0 var(--warm)}
 
 /* ---------- NAV ---------- */
 .nav{
-  position:sticky;top:0;z-index:50;
-  display:flex;align-items:center;gap:24px;
-  padding:14px var(--pad);
-  background:var(--blue);
-  color:var(--paper);
-  border-bottom:2px solid var(--ink);
+  position:sticky;top:0;z-index:60;
+  display:flex;align-items:center;gap:32px;
+  padding:12px var(--pad);
+  background:var(--black);color:var(--white);
 }
-.nav__mark{
-  font-family:var(--display);
-  font-weight:800;font-size:20px;letter-spacing:-.03em;
-  text-decoration:none;margin-right:auto;
-}
-.nav__mark span{color:var(--yellow)}
-.nav__links{display:flex;gap:22px}
-.nav__links a{
-  font-family:var(--mono);font-size:12px;letter-spacing:.1em;
-  text-transform:uppercase;text-decoration:none;padding:4px 0;
-  border-bottom:2px solid transparent;
-}
-.nav__links a:hover{border-bottom-color:var(--yellow)}
-.nav__cta{
-  font-family:var(--mono);font-size:12px;letter-spacing:.08em;
-  text-transform:uppercase;text-decoration:none;
-  background:var(--yellow);color:var(--ink);
-  padding:9px 16px;border:2px solid var(--ink);
-  box-shadow:4px 4px 0 var(--ink);
-}
-.nav__cta:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
-@media(max-width:860px){.nav__links{display:none}}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none}
+.brand svg{display:block;width:28px;height:28px}
+.brand b{font-family:var(--display);font-weight:900;font-stretch:112%;font-size:19px;letter-spacing:-.02em}
+.nav-links{display:flex;gap:28px}
+.nav-links a{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding-bottom:2px;border-bottom:2px solid transparent}
+.nav-links a:hover{border-bottom-color:var(--orange)}
+.nav .btn{padding:11px 18px;font-size:12px}
+@media(max-width:820px){.nav-links{display:none}}
 
 /* ---------- HERO ---------- */
-.hero{
-  position:relative;overflow:hidden;
-  background:var(--blue);color:var(--paper);
-  padding:clamp(56px,10vw,120px) var(--pad) 0;
+.hero{position:relative;background:var(--black);color:var(--white);overflow:hidden;padding:clamp(56px,11vh,112px) var(--pad) clamp(48px,8vh,88px)}
+#grid{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero__in{position:relative;max-width:1240px;margin:0 auto}
+.hero__eyebrow{color:var(--warm);margin-bottom:24px}
+.hero h1{font-size:clamp(46px,10.5vw,148px);max-width:15ch}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero__lead{max-width:40ch;margin-top:32px;font-size:clamp(16px,1.8vw,21px);color:rgba(255,255,255,.75)}
+.hero__cta{display:flex;flex-wrap:wrap;gap:16px;margin-top:40px}
+.hero__foot{
+  display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;
+  margin-top:clamp(56px,9vh,96px);padding-top:24px;
+  border-top:2px solid rgba(255,255,255,.2);
 }
-.hero__blobs{position:absolute;inset:0;pointer-events:none}
-.blob{position:absolute;border-radius:50%;mix-blend-mode:multiply;filter:saturate(1.1)}
-.blob--pink{width:46vw;height:46vw;background:var(--pink);top:-8vw;right:-6vw}
-.blob--yellow{width:34vw;height:34vw;background:var(--yellow);bottom:-14vw;right:16vw}
-.blob--mint{width:22vw;height:22vw;background:var(--mint);top:38%;left:-8vw}
+.hero__foot span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.hero__foot b{color:var(--warm);font-weight:500}
 
-.hero__inner{position:relative;max-width:1220px;margin:0 auto}
-.hero h1{
-  font-family:var(--display);
-  font-weight:800;
-  font-size:clamp(44px,9.2vw,132px);
-  line-height:.92;
-  letter-spacing:-.045em;
-  margin:22px 0 0;
-  max-width:14ch;
-}
-.hero h1 .v1{color:var(--yellow)}
-.hero h1 .v2{color:var(--pink)}
-.hero h1 .v3{color:var(--mint)}
-.hero__lead{
-  max-width:46ch;margin:28px 0 0;
-  font-size:clamp(16px,1.7vw,20px);
-  color:rgba(237,235,228,.86);
-}
-.hero__actions{display:flex;flex-wrap:wrap;gap:14px;margin:34px 0 0}
-.btn{
-  display:inline-block;text-decoration:none;
-  font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;
-  padding:14px 22px;border:2px solid var(--ink);
-  box-shadow:5px 5px 0 var(--ink);
-  transition:transform .12s ease,box-shadow .12s ease;
-}
-.btn:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
-.btn--yellow{background:var(--yellow);color:var(--ink)}
-.btn--paper{background:var(--paper);color:var(--ink)}
+/* ---------- BÖLÜM KABUĞU ---------- */
+.sec{padding:clamp(72px,10vw,136px) var(--pad)}
+.sec__in{max-width:1240px;margin:0 auto}
+.sec__head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(40px,6vw,72px)}
+.sec__head h2{font-size:clamp(36px,6vw,80px)}
+.kicker{display:flex;align-items:center;gap:10px;margin-bottom:16px;color:var(--orange)}
+.kicker i{display:block;width:12px;height:12px;background:var(--orange);animation:blink 1.2s steps(1) infinite}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.sec__note{max-width:30ch;font-size:15px;opacity:.65}
 
-.hero__stats{
-  display:flex;flex-wrap:wrap;gap:clamp(24px,6vw,72px);
-  margin:clamp(48px,7vw,86px) 0 0;
-  padding:22px 0 34px;
-  border-top:2px solid rgba(237,235,228,.35);
+/* ---------- HİZMETLER ---------- */
+.svc{background:var(--smoke)}
+.svc__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--u)}
+.svc__item{
+  background:var(--white);padding:32px 28px 28px;
+  border:2px solid var(--black);
+  display:flex;flex-direction:column;min-height:248px;
+  transition:background .15s steps(2),color .15s steps(2);
 }
-.stat b{
-  display:block;font-family:var(--display);font-weight:800;
-  font-size:clamp(30px,4.4vw,52px);line-height:1;letter-spacing:-.03em;
-}
-.stat span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.svc__item:hover{background:var(--orange);color:var(--white);border-color:var(--orange)}
+.svc__px{display:grid;grid-template-columns:repeat(3,10px);gap:3px;margin-bottom:24px}
+.svc__px i{display:block;width:10px;height:10px;background:var(--black)}
+.svc__item:hover .svc__px i{background:var(--white)}
+.svc__px i.off{background:transparent}
+.svc__item h3{font-size:clamp(21px,2.2vw,28px);margin-bottom:12px}
+.svc__item p{font-size:15px;opacity:.72}
+.svc__item:hover p{opacity:.95}
+.svc__item span{margin-top:auto;padding-top:20px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.45}
+.svc__item:hover span{opacity:.85}
+@media(max-width:960px){.svc__grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.svc__grid{grid-template-columns:1fr}}
 
-/* ---------- TICKER ---------- */
-.ticker{
-  background:var(--yellow);color:var(--ink);
-  border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
-  overflow:hidden;white-space:nowrap;padding:11px 0;
+/* ---------- İŞLER ---------- */
+.work{background:var(--black);color:var(--white)}
+.work .sec__note{opacity:.55}
+.work__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--u)}
+.case{text-decoration:none;display:block;background:#141414;padding:var(--u)}
+.case__art{aspect-ratio:4/3;position:relative;overflow:hidden;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(6,1fr)}
+.case__art i{display:block;background:var(--orange);opacity:0;transition:opacity .18s steps(2)}
+.case:hover .case__art i{opacity:1}
+.case__art b{
+  position:absolute;inset:0;display:grid;place-items:center;
+  font-family:var(--display);font-weight:900;font-stretch:112%;
+  font-size:clamp(22px,2.6vw,34px);letter-spacing:-.03em;
+  background:var(--warm);color:var(--black);
+  transition:background .18s steps(2);
 }
-.ticker__track{display:inline-flex;gap:0;animation:slide 34s linear infinite}
-.ticker__track span{
-  font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;
-  padding:0 26px;
-}
-@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.case:hover .case__art b{background:transparent;color:var(--white)}
+.case__meta{display:flex;justify-content:space-between;gap:16px;padding:16px 8px 8px}
+.case__meta p{font-size:14.5px;opacity:.7}
+.case__meta span{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.45;white-space:nowrap}
+@media(max-width:960px){.work__grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.work__grid{grid-template-columns:1fr}}
 
-/* ---------- SECTION SHELL ---------- */
-.section{padding:clamp(64px,9vw,124px) var(--pad)}
-.section__inner{max-width:1220px;margin:0 auto}
-.section__head{
-  display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;
-  gap:20px;margin-bottom:clamp(34px,5vw,64px);
+/* ---------- SSS ---------- */
+.faq{background:var(--white)}
+.faq__list{border-top:2px solid var(--black)}
+.faq details{border-bottom:2px solid var(--black)}
+.faq summary{
+  list-style:none;cursor:pointer;padding:24px 0;
+  display:flex;align-items:center;gap:16px;
+  font-family:var(--display);font-weight:800;font-stretch:108%;
+  font-size:clamp(18px,2.2vw,26px);letter-spacing:-.02em;
 }
-.section__title{
-  font-family:var(--display);font-weight:800;
-  font-size:clamp(34px,5.6vw,74px);line-height:.95;letter-spacing:-.04em;
-  margin:10px 0 0;
-}
-.section__note{max-width:34ch;font-size:15px;opacity:.75}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"";flex:0 0 auto;width:14px;height:14px;background:var(--orange)}
+.faq details[open] summary::before{background:var(--black)}
+.faq details p{padding:0 0 24px 30px;max-width:62ch;font-size:16px;opacity:.75}
 
-/* ---------- SERVICES ---------- */
-.services{background:var(--paper)}
-.svc-list{border-top:2px solid var(--ink)}
-.svc{
-  display:grid;
-  grid-template-columns:26px 1.1fr 1.4fr auto;
-  gap:clamp(16px,3vw,40px);
-  align-items:start;
-  padding:26px 0;
-  border-bottom:2px solid var(--ink);
-  position:relative;
-  transition:padding-left .18s ease;
-}
-.svc:hover{padding-left:14px}
-.svc__chip{width:22px;height:22px;border:2px solid var(--ink);border-radius:50%;margin-top:6px}
-.svc:nth-child(1) .svc__chip{background:var(--blue)}
-.svc:nth-child(2) .svc__chip{background:var(--pink)}
-.svc:nth-child(3) .svc__chip{background:var(--yellow)}
-.svc:nth-child(4) .svc__chip{background:var(--mint)}
-.svc:nth-child(5) .svc__chip{background:var(--ink)}
-.svc__name{
-  font-family:var(--display);font-weight:700;
-  font-size:clamp(22px,2.9vw,36px);line-height:1.05;letter-spacing:-.03em;
-}
-.svc__desc{font-size:15.5px;opacity:.8;max-width:46ch}
-.svc__tags{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.6;text-align:right}
-@media(max-width:820px){
-  .svc{grid-template-columns:22px 1fr;row-gap:10px}
-  .svc__tags{grid-column:2;text-align:left}
-}
-
-/* ---------- WORK ---------- */
-.work{background:var(--ink);color:var(--paper)}
-.work .section__note{opacity:.7}
-.work-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
-  background:rgba(237,235,228,.25);border:2px solid rgba(237,235,228,.25);
-}
-.card{
-  background:var(--ink);
-  padding:26px 22px 22px;
-  min-height:290px;
-  display:flex;flex-direction:column;
-  text-decoration:none;
-  transition:background .2s ease;
-}
-.card__swatch{height:96px;border:2px solid var(--paper);margin-bottom:20px;position:relative;overflow:hidden}
-.card__swatch::after{
-  content:"";position:absolute;inset:0;
-  background:var(--paper);opacity:0;transition:opacity .2s ease;
-  mix-blend-mode:difference;
-}
-.card:hover .card__swatch::after{opacity:.18}
-.card__title{
-  font-family:var(--display);font-weight:800;
-  font-size:clamp(24px,2.4vw,32px);line-height:1;letter-spacing:-.03em;
-  margin:0 0 8px;
-}
-.card:hover .card__title{
-  text-shadow:2px 0 var(--pink),-2px 0 var(--mint);
-}
-.card__meta{font-size:14.5px;opacity:.72;margin:0}
-.card__tag{
-  margin-top:auto;padding-top:18px;
-  font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.65;
-}
-.card--blue .card__swatch{background:var(--blue)}
-.card--pink .card__swatch{background:var(--pink)}
-.card--yellow .card__swatch{background:var(--yellow)}
-.card--mint .card__swatch{background:var(--mint)}
-.card--split .card__swatch{background:linear-gradient(115deg,var(--pink) 50%,var(--yellow) 50%)}
-.card--duo .card__swatch{background:linear-gradient(0deg,var(--mint) 50%,var(--blue) 50%)}
-@media(max-width:980px){.work-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:620px){.work-grid{grid-template-columns:1fr}}
-
-/* ---------- CONTACT ---------- */
-.contact{background:var(--pink);color:var(--ink);border-top:2px solid var(--ink)}
-.contact__grid{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(32px,6vw,80px)}
+/* ---------- İLETİŞİM ---------- */
+.contact{background:var(--orange);color:var(--white)}
+.contact__grid{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(32px,6vw,80px)}
 @media(max-width:900px){.contact__grid{grid-template-columns:1fr}}
-.contact__aside p{max-width:34ch;font-size:16px}
-.contact__detail{margin-top:26px;font-family:var(--mono);font-size:13px;line-height:2}
-.contact__detail a{text-decoration:none;border-bottom:2px solid var(--ink)}
+.contact .kicker{color:var(--black)}
+.contact .kicker i{background:var(--black)}
+.contact__aside p{max-width:30ch;margin-top:24px}
+.contact__lines{margin-top:32px;font-family:var(--mono);font-size:13.5px;line-height:2.1}
+.contact__lines a{text-decoration:none;border-bottom:2px solid rgba(255,255,255,.5)}
+.contact__lines a:hover{border-bottom-color:var(--white)}
 
-.form{background:var(--paper);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:clamp(22px,3.4vw,38px)}
-.field{margin-bottom:20px}
-.field label,.legend{
-  display:block;margin-bottom:7px;
-  font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+.form{background:var(--white);color:var(--black);padding:clamp(24px,3.5vw,40px);box-shadow:10px 10px 0 var(--black)}
+.f{margin-bottom:20px}
+.f label,.f-legend{display:block;margin-bottom:8px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.f input,.f select,.f textarea{
+  width:100%;font-family:var(--body);font-size:16px;color:var(--black);
+  background:var(--smoke);border:2px solid var(--black);border-radius:0;padding:13px 14px;
 }
-.field input,.field select,.field textarea{
-  width:100%;font-family:var(--body);font-size:16px;color:var(--ink);
-  background:transparent;border:2px solid var(--ink);border-radius:0;
-  padding:12px 13px;
-}
-.field textarea{min-height:120px;resize:vertical}
-.field input:focus,.field select:focus,.field textarea:focus{background:#fff}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media(max-width:560px){.row{grid-template-columns:1fr}}
-
-fieldset{border:0;padding:0;margin:0 0 22px}
+.f textarea{min-height:112px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{background:var(--white)}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:540px){.f-row{grid-template-columns:1fr}}
+fieldset{border:0;margin:0 0 24px;padding:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip input{position:absolute;opacity:0;width:0;height:0}
-.chip span{
-  display:inline-block;cursor:pointer;
-  font-family:var(--mono);font-size:12px;letter-spacing:.05em;
-  padding:8px 13px;border:2px solid var(--ink);
-}
-.chip input:checked+span{background:var(--blue);color:var(--paper)}
-.chip input:focus-visible+span{outline:3px solid var(--pink);outline-offset:2px}
-
-.submit{
-  width:100%;cursor:pointer;
-  font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;
-  background:var(--ink);color:var(--paper);
-  border:2px solid var(--ink);padding:16px;
-  transition:background .15s ease,color .15s ease;
-}
-.submit:hover{background:var(--yellow);color:var(--ink)}
-.form__status{
-  margin-top:16px;padding:14px;border:2px dashed var(--ink);
-  font-family:var(--mono);font-size:13px;display:none;
-}
-.form__status.is-visible{display:block;background:var(--mint)}
+.chip span{display:inline-block;cursor:pointer;font-family:var(--mono);font-size:12px;padding:9px 14px;border:2px solid var(--black)}
+.chip input:checked+span{background:var(--black);color:var(--white)}
+.chip input:focus-visible+span{outline:3px solid var(--orange);outline-offset:2px}
+.form .btn{width:100%;text-align:center}
+.form__msg{margin-top:16px;padding:14px;border:2px dashed var(--black);font-family:var(--mono);font-size:12.5px;display:none}
+.form__msg.on{display:block;background:var(--warm)}
 
 /* ---------- FOOTER ---------- */
-.footer{
-  background:var(--ink);color:var(--paper);
-  padding:40px var(--pad);
-  display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;
-  font-family:var(--mono);font-size:12px;letter-spacing:.06em;
-}
-.footer a{text-decoration:none;opacity:.75}
-.footer a:hover{opacity:1;color:var(--yellow)}
+.foot{background:var(--black);color:var(--white);padding:48px var(--pad) 40px}
+.foot__in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+.foot__nav{display:flex;flex-wrap:wrap;gap:20px}
+.foot a{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;opacity:.65}
+.foot a:hover{opacity:1;color:var(--warm)}
+.foot small{font-family:var(--mono);font-size:11px;letter-spacing:.08em;opacity:.4}
 
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto}
@@ -299,191 +233,213 @@ fieldset{border:0;padding:0;margin:0 0 22px}
 </head>
 <body>
 
-<nav class="nav">
-  <a class="nav__mark" href="#top">MÜREKKEP<span>.</span></a>
-  <div class="nav__links">
+<a class="skip" href="#icerik" style="position:absolute;left:-9999px">İçeriğe geç</a>
+
+<nav class="nav" aria-label="Ana menü">
+  <a class="brand" href="#top" aria-label="Pikselmikser ana sayfa">
+    <svg viewBox="0 0 8 8" aria-hidden="true">
+      <rect width="8" height="8" fill="#0A0A0A"/>
+      <rect x="1" y="1" width="2" height="2" fill="#FF5C00"/>
+      <rect x="5" y="1" width="2" height="2" fill="#FF9E3D"/>
+      <rect x="3" y="3" width="2" height="2" fill="#FF5C00"/>
+      <rect x="1" y="5" width="2" height="2" fill="#FF9E3D"/>
+      <rect x="5" y="5" width="2" height="2" fill="#FF5C00"/>
+    </svg>
+    <b>Pikselmikser</b>
+  </a>
+  <div class="nav-links">
     <a href="#hizmetler">Hizmetler</a>
     <a href="#isler">İşler</a>
-    <a href="#iletisim">İletişim</a>
+    <a href="#sss">SSS</a>
   </div>
-  <a class="nav__cta" href="#iletisim">Brief gönder</a>
+  <a class="btn btn--orange" href="#iletisim">Projeni anlat</a>
 </nav>
 
+<main id="icerik">
+
 <header class="hero" id="top">
-  <div class="hero__blobs" aria-hidden="true">
-    <div class="blob blob--pink"></div>
-    <div class="blob blob--yellow"></div>
-    <div class="blob blob--mint"></div>
-  </div>
-
-  <div class="hero__inner">
-    <p class="eyebrow">İstanbul · Kreatif ajans · 2013'ten beri</p>
-    <h1>Markanı <span class="v1">kurar</span>, <span class="v2">basar</span>, <span class="v3">yayarız</span>.</h1>
-    <p class="hero__lead">
-      Kurumsal kimlikten kampanyaya, prodüksiyondan influencer iş birliğine kadar
-      beş disiplin tek ekipte. Markanı devrettiğin ajans sayısı: bir.
-    </p>
-    <div class="hero__actions">
-      <a class="btn btn--yellow" href="#iletisim">Brief gönder</a>
-      <a class="btn btn--paper" href="#isler">İşleri gör</a>
+  <canvas id="grid" aria-hidden="true"></canvas>
+  <div class="hero__in">
+    <p class="mono hero__eyebrow">İstanbul · Kreatif dijital ajans</p>
+    <h1>Pikselleri karıştırır,<br><em>marka</em> çıkarırız.</h1>
+    <p class="hero__lead">Logodan reklam filmine kadar her şey aynı ekipte. Brief'i anlat, gerisini biz halledelim.</p>
+    <div class="hero__cta">
+      <a class="btn btn--orange" href="#iletisim">Projeni anlat</a>
+      <a class="btn btn--white" href="#isler">İşleri gör</a>
     </div>
-
-    <div class="hero__stats">
-      <div class="stat"><b>5</b><span>Disiplin</span></div>
-      <div class="stat"><b>40+</b><span>Marka</span></div>
-      <div class="stat"><b>12</b><span>Yıl</span></div>
-      <div class="stat"><b>9</b><span>Kişilik ekip</span></div>
+    <div class="hero__foot">
+      <span><b>40+</b> marka</span>
+      <span><b>5</b> disiplin</span>
+      <span><b>2 gün</b> içinde ilk dönüş</span>
     </div>
   </div>
 </header>
 
-<div class="ticker" aria-hidden="true">
-  <div class="ticker__track">
-    <span>Kurumsal kimlik</span><span>◆</span><span>Kreatif tasarım</span><span>◆</span>
-    <span>Dijital reklam</span><span>◆</span><span>Prodüksiyon</span><span>◆</span>
-    <span>Sosyal medya</span><span>◆</span>
-    <span>Kurumsal kimlik</span><span>◆</span><span>Kreatif tasarım</span><span>◆</span>
-    <span>Dijital reklam</span><span>◆</span><span>Prodüksiyon</span><span>◆</span>
-    <span>Sosyal medya</span><span>◆</span>
-  </div>
-</div>
-
-<section class="section services" id="hizmetler">
-  <div class="section__inner">
-    <div class="section__head">
+<section class="sec svc" id="hizmetler" aria-labelledby="h-hizmetler">
+  <div class="sec__in">
+    <div class="sec__head">
       <div>
-        <p class="eyebrow">01 — Hizmetler</p>
-        <h2 class="section__title">Beş mürekkep,<br>tek baskı.</h2>
+        <p class="kicker mono"><i aria-hidden="true"></i>Hizmetler</p>
+        <h2 id="h-hizmetler">Ne yapıyoruz?</h2>
       </div>
-      <p class="section__note">Her disiplinin kendi rengi var. Çoğu proje ikisini veya üçünü üst üste bindirerek çalışıyor.</p>
+      <p class="sec__note">Beşini ayrı ayrı da yaparız, hepsini birden de. Çoğu marka ikisiyle başlıyor.</p>
     </div>
 
-    <div class="svc-list">
-      <article class="svc">
-        <div class="svc__chip" aria-hidden="true"></div>
-        <h3 class="svc__name">Kurumsal kimlik</h3>
-        <p class="svc__desc">Logo ve amblem, tipografi seti, renk sistemi, uygulama örnekleri ve ekibinin tek başına kullanabileceği bir marka kılavuzu.</p>
-        <p class="svc__tags">Logo · Kılavuz<br>Kırtasiye</p>
+    <div class="svc__grid">
+      <article class="svc__item">
+        <div class="svc__px" aria-hidden="true"><i></i><i></i><i class="off"></i><i></i><i class="off"></i><i></i><i></i><i></i><i></i></div>
+        <h3>Kurumsal kimlik</h3>
+        <p>Logo, renk, tipografi ve markanı tek başına kullanabileceğin bir kılavuz.</p>
+        <span>Logo · Kılavuz</span>
       </article>
 
-      <article class="svc">
-        <div class="svc__chip" aria-hidden="true"></div>
-        <h3 class="svc__name">Kreatif &amp; tasarım</h3>
-        <p class="svc__desc">Kampanya konsepti, key visual, ambalaj, basılı işler ve dijital tasarım. Fikirden baskıya kadar aynı ekip takip eder.</p>
-        <p class="svc__tags">Konsept · Ambalaj<br>Key visual</p>
+      <article class="svc__item">
+        <div class="svc__px" aria-hidden="true"><i></i><i class="off"></i><i></i><i></i><i></i><i></i><i class="off"></i><i></i><i class="off"></i></div>
+        <h3>Kreatif tasarım</h3>
+        <p>Kampanya fikri, ambalaj, afiş, dijital görsel. Fikirden baskıya kadar.</p>
+        <span>Konsept · Ambalaj</span>
       </article>
 
-      <article class="svc">
-        <div class="svc__chip" aria-hidden="true"></div>
-        <h3 class="svc__name">Dijital pazarlama</h3>
-        <p class="svc__desc">Medya planı, performans kampanyaları, arama ve alışveriş reklamları, aylık raporlama. Harcanan her bütçenin karşılığı ölçülür.</p>
-        <p class="svc__tags">Meta · Google<br>Raporlama</p>
+      <article class="svc__item">
+        <div class="svc__px" aria-hidden="true"><i class="off"></i><i></i><i></i><i></i><i></i><i class="off"></i><i></i><i></i><i></i></div>
+        <h3>Dijital reklam</h3>
+        <p>Meta ve Google kampanyaları, medya planı, her ay anlaşılır bir rapor.</p>
+        <span>Performans · Rapor</span>
       </article>
 
-      <article class="svc">
-        <div class="svc__chip" aria-hidden="true"></div>
-        <h3 class="svc__name">Prodüksiyon</h3>
-        <p class="svc__desc">Reklam filmi, ürün ve mekân fotoğrafı, kısa video serileri. Kendi stüdyomuzda çekim, kurgu ve renk düzenlemesi.</p>
-        <p class="svc__tags">Film · Fotoğraf<br>Kurgu</p>
+      <article class="svc__item">
+        <div class="svc__px" aria-hidden="true"><i></i><i></i><i></i><i class="off"></i><i></i><i class="off"></i><i></i><i></i><i></i></div>
+        <h3>Prodüksiyon</h3>
+        <p>Reklam filmi, ürün fotoğrafı, kısa video. Çekim ve kurgu bizden.</p>
+        <span>Film · Fotoğraf</span>
       </article>
 
-      <article class="svc">
-        <div class="svc__chip" aria-hidden="true"></div>
-        <h3 class="svc__name">Sosyal medya &amp; influencer</h3>
-        <p class="svc__desc">İçerik takvimi, topluluk yönetimi, iş birliği seçimi ve sözleşmeleri. Kampanya sonrası gerçek erişim raporu.</p>
-        <p class="svc__tags">İçerik · Topluluk<br>İş birliği</p>
+      <article class="svc__item">
+        <div class="svc__px" aria-hidden="true"><i></i><i class="off"></i><i></i><i class="off"></i><i></i><i></i><i></i><i></i><i class="off"></i></div>
+        <h3>Sosyal medya</h3>
+        <p>İçerik takvimi, topluluk yönetimi, influencer iş birlikleri.</p>
+        <span>İçerik · İş birliği</span>
+      </article>
+
+      <article class="svc__item">
+        <div class="svc__px" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <h3>Hepsi birden</h3>
+        <p>Sıfırdan marka kuruyorsan tek paket. Tek muhatap, tek takvim.</p>
+        <span>Tam paket</span>
       </article>
     </div>
   </div>
 </section>
 
-<section class="section work" id="isler">
-  <div class="section__inner">
-    <div class="section__head">
+<section class="sec work" id="isler" aria-labelledby="h-isler">
+  <div class="sec__in">
+    <div class="sec__head">
       <div>
-        <p class="eyebrow">02 — İşler</p>
-        <h2 class="section__title">Son çıkan<br>baskılar.</h2>
+        <p class="kicker mono"><i aria-hidden="true"></i>İşler</p>
+        <h2 id="h-isler">Son çıkanlar</h2>
       </div>
-      <p class="section__note">Örnek içerik. Kendi projelerini eklerken her kartta bir cümlelik sonuç yazmanı öneririz.</p>
+      <p class="sec__note">Örnek içerik — kendi projelerinle değiştirilecek.</p>
     </div>
 
-    <div class="work-grid">
-      <a class="card card--yellow" href="#iletisim">
-        <div class="card__swatch"></div>
-        <h3 class="card__title">Kavun</h3>
-        <p class="card__meta">Meyve suyu markası için sıfırdan kimlik ve 14 ürünlük ambalaj serisi.</p>
-        <p class="card__tag">Kurumsal kimlik · 2025</p>
+    <div class="work__grid">
+      <a class="case" href="#iletisim">
+        <div class="case__art" aria-hidden="true"><b>KV</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="case__meta"><p>Kavun — meyve suyu markası, kimlik ve ambalaj serisi</p><span>2025</span></div>
       </a>
 
-      <a class="card card--blue" href="#iletisim">
-        <div class="card__swatch"></div>
-        <h3 class="card__title">Nokta Kahve</h3>
-        <p class="card__meta">Altı şubelik zincir için marka yenileme, menü ve mağaza içi yönlendirme.</p>
-        <p class="card__tag">Kimlik · Tasarım · 2025</p>
+      <a class="case" href="#iletisim">
+        <div class="case__art" aria-hidden="true"><b>NK</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="case__meta"><p>Nokta Kahve — altı şube için marka yenileme</p><span>2025</span></div>
       </a>
 
-      <a class="card card--mint" href="#iletisim">
-        <div class="card__swatch"></div>
-        <h3 class="card__title">Vardiya</h3>
-        <p class="card__meta">Saha ekipleri için yazılım. Web sitesi ve lansman kampanyası.</p>
-        <p class="card__tag">Dijital pazarlama · 2024</p>
+      <a class="case" href="#iletisim">
+        <div class="case__art" aria-hidden="true"><b>VD</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="case__meta"><p>Vardiya — saha yazılımı lansmanı ve web sitesi</p><span>2024</span></div>
       </a>
 
-      <a class="card card--split" href="#iletisim">
-        <div class="card__swatch"></div>
-        <h3 class="card__title">Deniz Kültür</h3>
-        <p class="card__meta">Üç günlük festival için afiş serisi, sahne görselleri ve sosyal medya kurgusu.</p>
-        <p class="card__tag">Kreatif · Sosyal medya · 2024</p>
+      <a class="case" href="#iletisim">
+        <div class="case__art" aria-hidden="true"><b>DK</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="case__meta"><p>Deniz Kültür — festival afiş serisi ve sosyal medya</p><span>2024</span></div>
       </a>
 
-      <a class="card card--pink" href="#iletisim">
-        <div class="card__swatch"></div>
-        <h3 class="card__title">Efsun</h3>
-        <p class="card__meta">Kozmetik lansmanı: 12 içerik üreticisiyle iş birliği ve stüdyo çekimi.</p>
-        <p class="card__tag">Influencer · Prodüksiyon · 2024</p>
+      <a class="case" href="#iletisim">
+        <div class="case__art" aria-hidden="true"><b>EF</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="case__meta"><p>Efsun — kozmetik lansmanı, çekim ve iş birlikleri</p><span>2024</span></div>
       </a>
 
-      <a class="card card--duo" href="#iletisim">
-        <div class="card__swatch"></div>
-        <h3 class="card__title">Rota Sigorta</h3>
-        <p class="card__meta">Reklam filmi ve performans kampanyası. Teklif formu dönüşümü iki katına çıktı.</p>
-        <p class="card__tag">Prodüksiyon · Reklam · 2023</p>
+      <a class="case" href="#iletisim">
+        <div class="case__art" aria-hidden="true"><b>RT</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="case__meta"><p>Rota — reklam filmi ve performans kampanyası</p><span>2023</span></div>
       </a>
     </div>
   </div>
 </section>
 
-<section class="section contact" id="iletisim">
-  <div class="section__inner contact__grid">
+<section class="sec faq" id="sss" aria-labelledby="h-sss">
+  <div class="sec__in">
+    <div class="sec__head">
+      <div>
+        <p class="kicker mono"><i aria-hidden="true"></i>Sık sorulanlar</p>
+        <h2 id="h-sss">Merak edilenler</h2>
+      </div>
+    </div>
+
+    <div class="faq__list">
+      <details>
+        <summary>Kurumsal kimlik çalışması ne kadar sürüyor?</summary>
+        <p>Logo, renk, tipografi ve marka kılavuzunu kapsayan bir kimlik çalışması genelde 4–6 hafta sürüyor. Kapsam genişse veya ambalaj gibi uygulamalar ekleniyorsa süre 8 haftaya çıkabiliyor. İlk sunumu ikinci haftada yapıyoruz.</p>
+      </details>
+      <details>
+        <summary>Sadece tek bir hizmet alabilir miyim?</summary>
+        <p>Tabii. Sadece logo, sadece reklam yönetimi ya da sadece çekim için de çalışıyoruz. Hepsini birden almak zorunlu değil; sadece aynı ekipten aldığında işler birbirini tekrar etmiyor.</p>
+      </details>
+      <details>
+        <summary>Bütçe aralığı nasıl belirleniyor?</summary>
+        <p>İşin kapsamına göre değişiyor. Görüşmeden sonra kalem kalem ayrılmış bir teklif gönderiyoruz; hangi işin ne kadar tuttuğunu görüyorsun. Sürpriz ek kalem çıkarmıyoruz.</p>
+      </details>
+      <details>
+        <summary>İstanbul dışındaki markalarla çalışıyor musunuz?</summary>
+        <p>Evet. Türkiye'nin her yerinden ve yurt dışından markalarla uzaktan çalışıyoruz. Sadece prodüksiyon işlerinde çekim için aynı şehirde buluşmamız gerekiyor.</p>
+      </details>
+      <details>
+        <summary>Projenin sonunda dosyaların tamamı bizde mi kalıyor?</summary>
+        <p>Evet. Tüm kaynak dosyalar, yazı tipi lisans bilgileri ve marka kılavuzu teslimde sana geçiyor. İleride başka biriyle çalışmak istersen elin kolun bağlı kalmıyor.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="sec contact" id="iletisim" aria-labelledby="h-iletisim">
+  <div class="sec__in contact__grid">
     <div class="contact__aside">
-      <p class="eyebrow">03 — İletişim</p>
-      <h2 class="section__title">Brief'i<br>gönder.</h2>
-      <p>Formu doldur, iki iş günü içinde dönelim. Uygunsak 45 dakikalık bir tanışma görüşmesi ayarlıyoruz.</p>
-      <div class="contact__detail">
-        <a href="mailto:merhaba@murekkep.co">merhaba@murekkep.co</a><br>
-        +90 212 000 00 00<br>
+      <p class="kicker mono"><i aria-hidden="true"></i>İletişim</p>
+      <h2 id="h-iletisim">Anlat<br>bakalım.</h2>
+      <p>Formu doldur, iki iş günü içinde dönelim. Uyarsak 45 dakikalık bir tanışma görüşmesi ayarlıyoruz.</p>
+      <div class="contact__lines">
+        <a href="mailto:merhaba@pikselmikser.com">merhaba@pikselmikser.com</a><br>
+        <a href="tel:+902120000000">+90 212 000 00 00</a><br>
         Bomonti, Şişli / İstanbul
       </div>
     </div>
 
-    <form class="form" id="briefForm" novalidate>
-      <div class="row">
-        <div class="field">
+    <form class="form" id="brief" novalidate>
+      <div class="f-row">
+        <div class="f">
           <label for="ad">Ad Soyad</label>
-          <input id="ad" name="ad" type="text" required>
+          <input id="ad" name="ad" type="text" autocomplete="name" required>
         </div>
-        <div class="field">
+        <div class="f">
           <label for="mail">E-posta</label>
-          <input id="mail" name="mail" type="email" required>
+          <input id="mail" name="mail" type="email" autocomplete="email" required>
         </div>
       </div>
 
-      <div class="row">
-        <div class="field">
+      <div class="f-row">
+        <div class="f">
           <label for="marka">Marka / şirket</label>
-          <input id="marka" name="marka" type="text">
+          <input id="marka" name="marka" type="text" autocomplete="organization">
         </div>
-        <div class="field">
+        <div class="f">
           <label for="butce">Bütçe aralığı</label>
           <select id="butce" name="butce">
             <option>Henüz netleşmedi</option>
@@ -496,57 +452,171 @@ fieldset{border:0;padding:0;margin:0 0 22px}
       </div>
 
       <fieldset>
-        <legend class="legend">İlgilendiğin hizmetler</legend>
+        <legend class="f-legend">Ne lazım?</legend>
         <div class="chips">
           <label class="chip"><input type="checkbox" name="hizmet" value="kimlik"><span>Kurumsal kimlik</span></label>
-          <label class="chip"><input type="checkbox" name="hizmet" value="kreatif"><span>Kreatif &amp; tasarım</span></label>
-          <label class="chip"><input type="checkbox" name="hizmet" value="dijital"><span>Dijital pazarlama</span></label>
+          <label class="chip"><input type="checkbox" name="hizmet" value="kreatif"><span>Kreatif tasarım</span></label>
+          <label class="chip"><input type="checkbox" name="hizmet" value="reklam"><span>Dijital reklam</span></label>
           <label class="chip"><input type="checkbox" name="hizmet" value="produksiyon"><span>Prodüksiyon</span></label>
           <label class="chip"><input type="checkbox" name="hizmet" value="sosyal"><span>Sosyal medya</span></label>
         </div>
       </fieldset>
 
-      <div class="field">
-        <label for="ozet">Proje özeti</label>
-        <textarea id="ozet" name="ozet" placeholder="Ne yapmak istiyorsun, ne zamana yetişmesi gerekiyor?"></textarea>
+      <div class="f">
+        <label for="ozet">Kısaca proje</label>
+        <textarea id="ozet" name="ozet" placeholder="Ne yapmak istiyorsun, ne zamana yetişmesi lazım?"></textarea>
       </div>
 
-      <button class="submit" type="submit">Brief'i gönder</button>
-      <p class="form__status" id="formStatus" role="status"></p>
+      <button class="btn btn--black" type="submit">Gönder</button>
+      <p class="form__msg" id="msg" role="status"></p>
     </form>
   </div>
 </section>
 
-<footer class="footer">
-  <span>© 2026 Mürekkep Kreatif Ajans</span>
-  <span>
-    <a href="#hizmetler">Hizmetler</a> ·
-    <a href="#isler">İşler</a> ·
-    <a href="#iletisim">İletişim</a>
-  </span>
+</main>
+
+<footer class="foot">
+  <div class="foot__in">
+    <small>© 2026 Pikselmikser · Kreatif dijital ajans, İstanbul</small>
+    <nav class="foot__nav" aria-label="Alt menü">
+      <a href="#hizmetler">Hizmetler</a>
+      <a href="#isler">İşler</a>
+      <a href="#sss">SSS</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+  </div>
 </footer>
 
+<!-- ===== SEO: yapılandırılmış veri ===== -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"ProfessionalService",
+  "@id":"https://pikselmikser.com/#ajans",
+  "name":"Pikselmikser",
+  "description":"Kurumsal kimlik, kreatif tasarım, dijital reklam, prodüksiyon ve sosyal medya hizmetleri sunan İstanbul merkezli kreatif dijital ajans.",
+  "url":"https://pikselmikser.com/",
+  "email":"merhaba@pikselmikser.com",
+  "telephone":"+90-212-000-0000",
+  "priceRange":"₺₺",
+  "address":{
+    "@type":"PostalAddress",
+    "streetAddress":"Bomonti",
+    "addressLocality":"Şişli",
+    "addressRegion":"İstanbul",
+    "addressCountry":"TR"
+  },
+  "areaServed":{"@type":"Country","name":"Türkiye"},
+  "knowsLanguage":["tr","en"],
+  "hasOfferCatalog":{
+    "@type":"OfferCatalog",
+    "name":"Hizmetler",
+    "itemListElement":[
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Kurumsal kimlik tasarımı"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Kreatif tasarım"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Dijital reklam yönetimi"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Video ve fotoğraf prodüksiyonu"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Sosyal medya yönetimi"}}
+    ]
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Kurumsal kimlik çalışması ne kadar sürüyor?","acceptedAnswer":{"@type":"Answer","text":"Logo, renk, tipografi ve marka kılavuzunu kapsayan bir kimlik çalışması genelde 4–6 hafta sürüyor. Kapsam genişse 8 haftaya çıkabiliyor. İlk sunum ikinci haftada yapılıyor."}},
+    {"@type":"Question","name":"Sadece tek bir hizmet alabilir miyim?","acceptedAnswer":{"@type":"Answer","text":"Evet. Sadece logo, sadece reklam yönetimi ya da sadece çekim için de çalışıyoruz."}},
+    {"@type":"Question","name":"Bütçe aralığı nasıl belirleniyor?","acceptedAnswer":{"@type":"Answer","text":"İşin kapsamına göre değişiyor. Görüşmeden sonra kalem kalem ayrılmış bir teklif gönderiliyor."}},
+    {"@type":"Question","name":"İstanbul dışındaki markalarla çalışıyor musunuz?","acceptedAnswer":{"@type":"Answer","text":"Evet. Türkiye'nin her yerinden ve yurt dışından markalarla uzaktan çalışıyoruz. Prodüksiyon işlerinde çekim için aynı şehirde buluşmak gerekiyor."}},
+    {"@type":"Question","name":"Projenin sonunda dosyaların tamamı bizde mi kalıyor?","acceptedAnswer":{"@type":"Answer","text":"Evet. Tüm kaynak dosyalar, yazı tipi lisans bilgileri ve marka kılavuzu teslimde markaya geçiyor."}}
+  ]
+}
+</script>
+
 <script>
-  const form = document.getElementById('briefForm');
-  const status = document.getElementById('formStatus');
+/* ---------- Hero piksel ızgarası ---------- */
+(function(){
+  var c = document.getElementById('grid');
+  if(!c) return;
+  var ctx = c.getContext('2d');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var CELL = 24, cols = 0, rows = 0, cells = [], px = -999, py = -999, raf;
 
-  form.addEventListener('submit', function (e) {
+  function build(){
+    var r = c.parentElement.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    c.width = r.width * dpr; c.height = r.height * dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    cols = Math.ceil(r.width / CELL); rows = Math.ceil(r.height / CELL);
+    cells = [];
+    for(var y=0;y<rows;y++) for(var x=0;x<cols;x++){
+      cells.push({x:x,y:y,v: Math.random() < 0.05 ? 0.25 + Math.random()*0.3 : 0});
+    }
+    draw();
+  }
+
+  function draw(){
+    var w = c.width, h = c.height;
+    ctx.clearRect(0,0,w,h);
+    for(var i=0;i<cells.length;i++){
+      var cell = cells[i];
+      var cx = cell.x*CELL + CELL/2, cy = cell.y*CELL + CELL/2;
+      var glow = 0;
+      if(!reduce){
+        var d = Math.hypot(cx-px, cy-py);
+        if(d < 130) glow = (1 - d/130) * 0.9;
+      }
+      var v = Math.max(cell.v, glow);
+      if(v > 0.02){
+        ctx.fillStyle = glow > cell.v ? 'rgba(255,92,0,' + v + ')' : 'rgba(255,158,61,' + v*0.5 + ')';
+        ctx.fillRect(cell.x*CELL+1, cell.y*CELL+1, CELL-3, CELL-3);
+      } else {
+        ctx.fillStyle = 'rgba(255,255,255,0.045)';
+        ctx.fillRect(cell.x*CELL+1, cell.y*CELL+1, CELL-3, CELL-3);
+      }
+    }
+  }
+
+  function onMove(e){
+    var r = c.getBoundingClientRect();
+    px = e.clientX - r.left; py = e.clientY - r.top;
+    if(!raf) raf = requestAnimationFrame(function(){ raf = null; draw(); });
+  }
+
+  build();
+  window.addEventListener('resize', build);
+  if(!reduce){
+    window.addEventListener('mousemove', onMove, {passive:true});
+    window.addEventListener('mouseleave', function(){ px = py = -999; draw(); });
+  }
+})();
+
+/* ---------- İşler kartlarında rastgele piksel gecikmesi ---------- */
+document.querySelectorAll('.case__art').forEach(function(art){
+  art.querySelectorAll('i').forEach(function(i){
+    i.style.transitionDelay = (Math.random()*0.28).toFixed(2) + 's';
+  });
+});
+
+/* ---------- Form ---------- */
+(function(){
+  var form = document.getElementById('brief'), msg = document.getElementById('msg');
+  form.addEventListener('submit', function(e){
     e.preventDefault();
-    const ad = form.ad.value.trim();
-    const mail = form.mail.value.trim();
-
-    if (!ad || !mail.includes('@')) {
-      status.textContent = 'Ad ve geçerli bir e-posta gerekiyor.';
-      status.classList.add('is-visible');
-      status.style.background = 'var(--yellow)';
+    var ad = form.ad.value.trim(), mail = form.mail.value.trim();
+    if(!ad || mail.indexOf('@') < 1){
+      msg.textContent = 'Ad ve geçerli bir e-posta gerekiyor.';
+      msg.className = 'form__msg on'; msg.style.background = 'var(--white)';
       return;
     }
-
-    status.textContent = 'Brief ulaştı. İki iş günü içinde dönüyoruz. (Demo: form henüz bir yere gönderilmiyor.)';
-    status.classList.add('is-visible');
-    status.style.background = 'var(--mint)';
+    msg.textContent = 'Aldık. İki iş günü içinde dönüyoruz. (Demo: form henüz bir yere gönderilmiyor.)';
+    msg.className = 'form__msg on'; msg.style.background = 'var(--warm)';
     form.reset();
   });
+})();
 </script>
 </body>
 </html>
