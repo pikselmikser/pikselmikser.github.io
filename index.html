@@ -9,7 +9,7 @@
 <meta name="description" content="Pikselmikser; kurumsal kimlik, kreatif tasarım, dijital reklam, prodüksiyon ve sosyal medyayı tek ekipte toplayan İstanbul merkezli kreatif ajans. Projeni anlat, iki gün içinde dönelim.">
 <link rel="canonical" href="https://pikselmikser.com/">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#FF5C00">
+<meta name="theme-color" content="#E8940D">
 
 <!-- ===== SEO: paylaşım kartları ===== -->
 <meta property="og:type" content="website">
@@ -24,23 +24,24 @@
 <meta name="twitter:description" content="Kurumsal kimlikten kampanyaya, prodüksiyondan sosyal medyaya. Tek ekip, beş disiplin.">
 <meta name="twitter:image" content="https://pikselmikser.com/og.png">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%230A0A0A'/%3E%3Crect x='1' y='1' width='2' height='2' fill='%23FF5C00'/%3E%3Crect x='5' y='1' width='2' height='2' fill='%23FF9E3D'/%3E%3Crect x='3' y='3' width='2' height='2' fill='%23FF5C00'/%3E%3Crect x='1' y='5' width='2' height='2' fill='%23FF9E3D'/%3E%3Crect x='5' y='5' width='2' height='2' fill='%23FF5C00'/%3E%3C/svg%3E">
+<link rel="icon" href="pimi.png" type="image/png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root{
-  --orange:#FF5C00;
-  --warm:#FF9E3D;
+  --orange:#E8940D;               /* marka turuncusu */
+  --red:#E8392A;                  /* logo gölge kırmızısı */
+  --warm:#F5B342;                 /* açık ton, ince vurgular için */
   --black:#0A0A0A;
   --white:#FFFFFF;
-  --smoke:#F2F1EF;
+  --smoke:#F4F2EE;
 
-  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
-  --body:"Inter",-apple-system,"Segoe UI",sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,monospace;
+  --display:"Poppins",-apple-system,"Segoe UI",sans-serif;
+  --body:"Poppins",-apple-system,"Segoe UI",sans-serif;
+  --mono:"Poppins",-apple-system,"Segoe UI",sans-serif;
 
   --u:8px;                        /* piksel birimi — her ölçü bunun katı */
   --pad:clamp(16px,5vw,64px);
@@ -53,13 +54,13 @@ body{
   font-family:var(--body);font-size:17px;line-height:1.6;
   -webkit-font-smoothing:antialiased;
 }
-h1,h2,h3{font-family:var(--display);font-weight:900;font-stretch:112%;letter-spacing:-.035em;line-height:.94;margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.04em;line-height:.98;margin:0}
 p{margin:0}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 ::selection{background:var(--orange);color:var(--white)}
 
-.mono{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.mono{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
 .notch{
   clip-path:polygon(
     0 8px, 8px 8px, 8px 0,
@@ -76,13 +77,11 @@ a{color:inherit}
   padding:16px 24px;border:none;
   transition:transform .12s steps(2),box-shadow .12s steps(2);
 }
-.btn--orange{background:var(--orange);color:var(--white);box-shadow:6px 6px 0 var(--black)}
-.btn--white{background:var(--white);color:var(--black);box-shadow:6px 6px 0 var(--orange)}
-.btn--black{background:var(--black);color:var(--white);box-shadow:6px 6px 0 var(--warm)}
-.btn:hover{transform:translate(3px,3px)}
-.btn--orange:hover{box-shadow:3px 3px 0 var(--black)}
-.btn--white:hover{box-shadow:3px 3px 0 var(--orange)}
-.btn--black:hover{box-shadow:3px 3px 0 var(--warm)}
+.btn--orange{background:var(--orange);color:var(--white);box-shadow:-6px 6px 0 var(--red)}
+.btn--white{background:var(--white);color:var(--black);box-shadow:-6px 6px 0 var(--red)}
+.btn--black{background:var(--black);color:var(--white);box-shadow:-6px 6px 0 var(--red)}
+.btn:hover{transform:translate(-3px,3px)}
+.btn:hover{box-shadow:-3px 3px 0 var(--red)}
 
 /* ---------- NAV ---------- */
 .nav{
@@ -92,8 +91,8 @@ a{color:inherit}
   background:var(--black);color:var(--white);
 }
 .brand{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none}
-.brand svg{display:block;width:28px;height:28px}
-.brand b{font-family:var(--display);font-weight:900;font-stretch:112%;font-size:19px;letter-spacing:-.02em}
+.brand img{display:block;width:32px;height:32px;image-rendering:pixelated}
+.brand b{font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.03em}
 .nav-links{display:flex;gap:28px}
 .nav-links a{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding-bottom:2px;border-bottom:2px solid transparent}
 .nav-links a:hover{border-bottom-color:var(--orange)}
@@ -105,8 +104,11 @@ a{color:inherit}
 #grid{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero__in{position:relative;max-width:1240px;margin:0 auto}
 .hero__eyebrow{color:var(--warm);margin-bottom:24px}
-.hero h1{font-size:clamp(46px,10.5vw,148px);max-width:15ch}
-.hero h1 em{font-style:normal;color:var(--orange)}
+.hero h1{font-size:clamp(44px,10vw,140px);max-width:15ch}
+.hero h1 em{
+  font-style:normal;color:var(--orange);
+  text-shadow:-.06em .06em 0 var(--red);   /* logodaki kaydırılmış gölge */
+}
 .hero__lead{max-width:40ch;margin-top:32px;font-size:clamp(16px,1.8vw,21px);color:rgba(255,255,255,.75)}
 .hero__cta{display:flex;flex-wrap:wrap;gap:16px;margin-top:40px}
 .hero__foot{
@@ -159,9 +161,9 @@ a{color:inherit}
 .case:hover .case__art i{opacity:1}
 .case__art b{
   position:absolute;inset:0;display:grid;place-items:center;
-  font-family:var(--display);font-weight:900;font-stretch:112%;
+  font-family:var(--display);font-weight:800;
   font-size:clamp(22px,2.6vw,34px);letter-spacing:-.03em;
-  background:var(--warm);color:var(--black);
+  background:var(--red);color:var(--white);
   transition:background .18s steps(2);
 }
 .case:hover .case__art b{background:transparent;color:var(--white)}
@@ -178,7 +180,7 @@ a{color:inherit}
 .faq summary{
   list-style:none;cursor:pointer;padding:24px 0;
   display:flex;align-items:center;gap:16px;
-  font-family:var(--display);font-weight:800;font-stretch:108%;
+  font-family:var(--display);font-weight:700;
   font-size:clamp(18px,2.2vw,26px);letter-spacing:-.02em;
 }
 .faq summary::-webkit-details-marker{display:none}
@@ -237,14 +239,7 @@ fieldset{border:0;margin:0 0 24px;padding:0}
 
 <nav class="nav" aria-label="Ana menü">
   <a class="brand" href="#top" aria-label="Pikselmikser ana sayfa">
-    <svg viewBox="0 0 8 8" aria-hidden="true">
-      <rect width="8" height="8" fill="#0A0A0A"/>
-      <rect x="1" y="1" width="2" height="2" fill="#FF5C00"/>
-      <rect x="5" y="1" width="2" height="2" fill="#FF9E3D"/>
-      <rect x="3" y="3" width="2" height="2" fill="#FF5C00"/>
-      <rect x="1" y="5" width="2" height="2" fill="#FF9E3D"/>
-      <rect x="5" y="5" width="2" height="2" fill="#FF5C00"/>
-    </svg>
+    <img src="pimi.png" alt="" width="32" height="32" onerror="this.style.display='none'">
     <b>Pikselmikser</b>
   </a>
   <div class="nav-links">
@@ -571,7 +566,7 @@ fieldset{border:0;margin:0 0 24px;padding:0}
       }
       var v = Math.max(cell.v, glow);
       if(v > 0.02){
-        ctx.fillStyle = glow > cell.v ? 'rgba(255,92,0,' + v + ')' : 'rgba(255,158,61,' + v*0.5 + ')';
+        ctx.fillStyle = glow > cell.v ? 'rgba(232,148,13,' + v + ')' : 'rgba(232,57,42,' + v*0.55 + ')';
         ctx.fillRect(cell.x*CELL+1, cell.y*CELL+1, CELL-3, CELL-3);
       } else {
         ctx.fillStyle = 'rgba(255,255,255,0.045)';
