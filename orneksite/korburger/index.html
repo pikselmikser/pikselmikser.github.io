@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kor Burger konsept site</title>
+<meta name="claude:search" content="Bir burgerci için konsept online sipariş sitesi: sepette indirim kampanyası, iştah açan kategori kutuları, menü yapma seçeneği olan burger kartları, teslimat bölgesine göre minimum tutar ve süre, kapıda ödeme seçimiyle WhatsApp'a giden sepet. Hardal sarısı, ketçap kırmızısı ve koyu kahve zeminle, kalın Anton başlıklar ve büyük çizimli burgerle açılan site.">
+<link rel="stylesheet" href="../../css/ornek-fonts.css">
+<style>
+:root{color-scheme:light;--bg:#fff8e6;--ink:#1d1310;--mus:#ffc61a;--red:#e3261b;--card:#fff;--line:#f0dca6;--mute:#6b5a4c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:.98;margin:0;text-transform:uppercase;letter-spacing:.01em}
+h2{font-size:clamp(38px,5.5vw,64px)}
+a{color:inherit}button{font:inherit;color:inherit}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:14px;font-weight:700;text-decoration:none;border:2px solid var(--ink);background:none;cursor:pointer;font-size:16px}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.ink{background:var(--ink);color:#fff}
+.btn.wa{background:#25d366;border-color:#25d366;color:#0b2e17}
+.note{font-size:13px;color:var(--mute)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:42px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:none;cursor:pointer;font-weight:700;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--mus)}
+input,select{font:16px Inter,sans-serif;min-height:46px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);width:100%}
+label{display:grid;gap:6px;font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.ann{background:var(--red);color:#fff;text-align:center;font-weight:700;padding:9px 16px;font-size:14px}
+header{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff}
+header .wrap{display:flex;align-items:center;gap:22px;min-height:68px;padding-inline:max(5vw,16px)}
+.logo{font:400 30px Anton,sans-serif;text-decoration:none;margin-right:auto;color:var(--mus)}
+.logo span{color:#fff}
+header nav{display:flex;gap:22px;font-weight:600}header nav a{text-decoration:none}
+.tel{font-weight:700;text-decoration:none;color:var(--mus)}
+.cartbtn{background:var(--mus);color:var(--ink);border-color:var(--mus);min-height:44px}
+.cartbtn i{font-style:normal;background:var(--ink);color:var(--mus);border-radius:999px;padding:0 8px;font-size:13px}
+@media(max-width:900px){header nav,.tel{display:none}}
+@media(max-width:700px){.cartbtn{display:none}}
+</style>
+<div class="ann">Sepette %15 indirim · Kapıda nakit ödemede +%5 ek indirim</div>
+<header><div class="wrap">
+  <a class="logo" href="#top">KOR<span>BURGER</span></a>
+  <nav><a href="#menu">Menü</a><a href="#kampanya">Kampanyalar</a><a href="#teslimat">Teslimat</a><a href="#hikaye">Hikâyemiz</a></nav>
+  <a class="tel" href="tel:02125555555">0 212 XXX XX XX</a>
+  <button class="btn cartbtn" data-open-cart>Sipariş ver <i id="cc">0</i></button>
+</div></header>
+
+<style>
+.hero{background:var(--mus)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(64px,11vw,150px)}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p{font-size:clamp(17px,1.6vw,20px);max-width:34ch;font-weight:500}
+.chip{display:inline-block;background:var(--ink);color:var(--mus);font-weight:700;padding:6px 14px;border-radius:999px;margin-bottom:16px;font-size:15px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.plat{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center;font-size:14px;font-weight:600}
+.plat a{background:#fff;border-radius:999px;padding:7px 14px;text-decoration:none}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-width:480px;margin:auto}}
+</style>
+<section class="hero band" id="top"><div class="wrap">
+  <div>
+    <span class="chip">Paket servis ort. 30 dk · Beyoğlu</span>
+    <h1>Közde, <em>şimdi,</em> sıcak.</h1>
+    <p>Günlük çekilen %100 dana kıyma, her sabah pişen tereyağlı brioche ve el kesimi patates.</p>
+    <div class="cta"><a class="btn red" href="#menu">Hemen sipariş ver</a><a class="btn" href="#kampanya">Kampanyalar</a></div>
+    
+  </div>
+  <svg viewBox="0 0 600 520" role="img" aria-label="Közde pişmiş, eriyen cheddarlı büyük bir burger ve patates">
+    <circle cx="300" cy="260" r="230" fill="#ffd95a"/>
+    <g fill="#e3261b" opacity=".9"><path d="M95 120l12-30 12 30zM480 90l10-26 10 26zM520 300l10-26 10 26z"/></g>
+    <ellipse cx="300" cy="470" rx="210" ry="22" fill="#0002"/>
+    <path d="M120 395c0 40 80 62 180 62s180-22 180-62v-12H120z" fill="#d98b2b"/>
+    <path d="M110 365h380a14 14 0 0 1 0 28H110a14 14 0 0 1 0-28z" fill="#5aa02c"/>
+    <path d="M125 330h350c18 0 30 16 30 30v10H95v-10c0-14 12-30 30-30z" fill="#4a2618"/>
+    <path d="M125 330h350l-30 22-20-14-25 26-22-20-26 24-22-22-28 26-24-24-26 22-22-20-26 24-22-22-28 20z" fill="#ffc61a"/>
+    <path d="M118 300h364v22H118z" fill="#e3261b" rx="11"/>
+    <ellipse cx="300" cy="300" rx="186" ry="12" fill="#ff5b4a"/>
+    <path d="M110 290c0-110 85-170 190-170s190 60 190 170z" fill="#e8962f"/>
+    <path d="M140 270c10-80 80-128 160-128" stroke="#ffd27a" stroke-width="14" fill="none" stroke-linecap="round" opacity=".7"/>
+    <g fill="#fff4d6"><ellipse cx="220" cy="185" rx="9" ry="5" transform="rotate(-20 220 185)"/><ellipse cx="290" cy="165" rx="9" ry="5"/><ellipse cx="360" cy="180" rx="9" ry="5" transform="rotate(20 360 180)"/><ellipse cx="250" cy="225" rx="9" ry="5"/><ellipse cx="330" cy="220" rx="9" ry="5" transform="rotate(15 330 220)"/><ellipse cx="400" cy="235" rx="9" ry="5"/><ellipse cx="190" cy="240" rx="9" ry="5"/></g>
+    <g transform="translate(440 300)"><path d="M10 40h110l-14 140H24z" fill="#e3261b"/><g fill="#ffc61a"><rect x="20" y="0" width="14" height="70" rx="5" transform="rotate(-8 27 35)"/><rect x="42" y="-12" width="14" height="80" rx="5"/><rect x="64" y="-4" width="14" height="74" rx="5" transform="rotate(6 71 33)"/><rect x="86" y="4" width="14" height="66" rx="5" transform="rotate(12 93 37)"/></g><path d="M10 40h110l-3 30H13z" fill="#fff"/></g>
+  </svg>
+</div></section>
+
+<style>
+#kampanya .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.camp{border-radius:22px;padding:22px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.camp h3{font-size:clamp(28px,3vw,38px)}
+.camp b{font:400 44px Anton,sans-serif}
+.camp .btn{align-self:flex-start;min-height:42px}
+@media(max-width:860px){#kampanya .grid3{grid-template-columns:1fr}}
+</style>
+<section class="band" id="kampanya"><div class="wrap">
+  <h2>Kampanyalar</h2>
+  <div class="grid3" id="camps"></div>
+</div></section>
+
+<style>
+#menu{background:var(--ink);color:#fff}
+.cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:22px}
+.cat{background:#2b1d18;border:2px solid transparent;border-radius:18px;padding:12px 8px;cursor:pointer;text-align:center;font-weight:700;color:#fff}
+.cat svg{width:64px;height:48px;display:block;margin:0 auto 6px}
+.cat[aria-pressed=true]{border-color:var(--mus);background:#3a2820}
+@media(max-width:860px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:22px}
+.it{background:#fff8e6;color:var(--ink);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.it .top{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.it h3{font-size:26px}
+.tag{font-size:12px;font-weight:700;background:var(--red);color:#fff;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.it p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.it .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.it .pr{font:400 30px Anton,sans-serif}
+.it label.menu{display:flex;gap:8px;align-items:center;font-weight:600;font-size:14px}
+.it label.menu input{width:20px;min-height:20px;accent-color:var(--red)}
+</style>
+<section class="band" id="menu"><div class="wrap">
+  <h2 style="color:var(--mus)">Menü</h2>
+  <div class="cats" id="cats"></div>
+  <div class="grid" id="grid"></div>
+  <p class="note" style="color:#d9c9b9">Ürünler ve fiyatlar örnektir.</p>
+</div></section>
+
+<style>
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.why div{background:#fff;border:2px solid var(--line);border-radius:20px;padding:18px}
+.why b{display:block;font:400 30px Anton,sans-serif;color:var(--red)}
+@media(max-width:860px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="hikaye"><div class="wrap">
+  <h2>Neden Kor?</h2>
+  <div class="why">
+    <div><b>%100 dana</b>Her sabah kasabımızda çekilen, katkısız kıyma.</div>
+    <div><b>Günlük ekmek</b>Brioche ekmeğimiz her sabah fırınımızdan çıkıyor.</div>
+    <div><b>Közde</b>Köfteler meşe kömüründe, siparişle pişiyor.</div>
+    <div><b>30 dk</b>Beyoğlu içinde ortalama teslim süresi.</div>
+  </div>
+</div></section>
+
+<style>
+#teslimat{background:#fff}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,60px)}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;margin-top:16px}
+th,td{text-align:left;padding:11px 8px;border-bottom:2px solid var(--line)}
+th{font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.hours{list-style:none;padding:0;margin:16px 0}
+.hours li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:2px solid var(--line)}
+.hours li.today{font-weight:700}
+.hours li.today span:first-child::after{content:" · bugün";color:var(--red)}
+</style>
+<section class="band" id="teslimat"><div class="wrap two">
+  <div><h2>Teslimat bölgeleri</h2><table><thead><tr><th>Bölge</th><th>Min. sepet</th><th>Süre</th></tr></thead><tbody id="zones"></tbody></table></div>
+  <div><h2>Saatler</h2><ul class="hours" id="hours"></ul><p>Örnek Mah. Kor Sok. No: 7, Beyoğlu / İstanbul<br>Sipariş hattı: 0 212 XXX XX XX</p><a class="btn ink" href="#">Yol tarifi al</a></div>
+</div></section>
+
+<style>
+footer{background:var(--ink);color:#fff;padding-bottom:96px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;align-items:center}
+.fwa{position:fixed;right:20px;bottom:20px;z-index:15;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 20px #0004}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:15;display:none;grid-template-columns:1fr 1fr 1.4fr}
+.bar a,.bar button{text-align:center;padding:15px 0;font-weight:700;text-decoration:none;border:0;cursor:pointer;background:var(--ink);color:#fff;font-size:15px}
+.bar button{background:var(--red)}
+@media(max-width:700px){.bar{display:grid}.fwa{display:none}}
+</style>
+<footer class="band"><div class="wrap">
+  <span style="font:400 28px Anton,sans-serif;color:var(--mus)">KOR BURGER</span>
+  <span class="note" style="color:#d9c9b9">Bu sayfa örnek bir konsept tasarımdır; işletme bilgileri temsilidir. Tasarım: <a href="../../index.html" style="color:inherit;text-decoration:underline">Piksel Mikser</a></span>
+</div></footer>
+<a class="fwa" href="#wa-demo" aria-label="WhatsApp'tan yaz"><svg viewBox="0 0 24 24" width="30" height="30" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg></a>
+<nav class="bar"><a href="#menu">Menü</a><a href="tel:02125555555">Ara</a><button data-open-cart>Sepet · <span id="cc2">0</span></button></nav>
+
+<style>
+.shade{position:fixed;inset:0;background:#0007;z-index:30;opacity:0;pointer-events:none;transition:opacity .2s}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg);z-index:31;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+.open .shade{opacity:1;pointer-events:auto}.open .drawer{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:var(--ink);color:var(--mus)}
+.dh button{border:0;background:none;font-size:30px;cursor:pointer;width:44px;height:44px;color:#fff}
+.db{overflow:auto;padding:16px 20px;display:grid;gap:14px;flex:1;align-content:start}
+.ci{display:flex;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:10px 12px}
+.ci .t{flex:1;font-size:15px}.ci .t small{display:block;color:var(--mute)}
+.ci button{border:2px solid var(--line);background:none;border-radius:999px;width:32px;height:32px;cursor:pointer;font-weight:700}
+.df{padding:16px 20px;border-top:2px solid var(--line);display:grid;gap:8px;background:#fff}
+.sum{display:flex;justify-content:space-between}.sum.disc{color:#1a8f3c}.sum.tot{font:400 28px Anton,sans-serif}
+.warn{color:var(--red);font-weight:600;font-size:14px;margin:0}
+</style>
+<div id="cartRoot">
+  <div class="shade" data-close></div>
+  <aside class="drawer" aria-label="Sepet">
+    <div class="dh"><h3 style="font-size:30px">Sepetin</h3><button data-close aria-label="Kapat">×</button></div>
+    <div class="db">
+      <div id="items"></div>
+      <label>Teslimat bölgesi<select id="zone"></select></label>
+      <div><div style="font-weight:600;margin-bottom:6px">Ödeme</div><div class="seg" id="pay"></div></div>
+      <label>Adın<input id="cname" autocomplete="name" placeholder="Ad soyad"></label>
+      <label>Adres tarifi<input id="caddr" placeholder="Mahalle, sokak, kapı no"></label>
+      <label>Not (isteğe bağlı)<input id="cnote" placeholder="Soğansız, ekstra sos…"></label>
+    </div>
+    <div class="df">
+      <div class="sum"><span>Ara toplam</span><span id="sSub">0 ₺</span></div>
+      <div class="sum disc"><span id="dLbl">İndirim (%15)</span><span id="sDisc">0 ₺</span></div>
+      <div class="sum tot"><span>Toplam</span><span id="sTot">0 ₺</span></div>
+      <p class="warn" id="warn"></p>
+      <a class="btn wa" id="order" href="#">Siparişi WhatsApp'tan gönder</a>
+    </div>
+  </aside>
+</div>
+
+<script>
+{
+const $=i=>document.getElementById(i),TL=n=>Math.round(n).toLocaleString('tr-TR')+' ₺',WA='#wa-demo?text=';
+const icon={
+ et:'<svg viewBox="0 0 64 48"><path d="M8 26c0-12 11-20 24-20s24 8 24 20z" fill="#e8962f"/><rect x="6" y="27" width="52" height="7" rx="3" fill="#4a2618"/><path d="M8 34h48v6c0 3-6 5-24 5S8 43 8 40z" fill="#d98b2b"/></svg>',
+ tavuk:'<svg viewBox="0 0 64 48"><path d="M8 26c0-12 11-20 24-20s24 8 24 20z" fill="#e8962f"/><rect x="6" y="27" width="52" height="7" rx="3" fill="#e9b24a"/><path d="M6 31h52" stroke="#5aa02c" stroke-width="3"/><path d="M8 34h48v6c0 3-6 5-24 5S8 43 8 40z" fill="#d98b2b"/></svg>',
+ menu:'<svg viewBox="0 0 64 48"><path d="M4 24c0-9 8-15 18-15s18 6 18 15z" fill="#e8962f"/><rect x="3" y="25" width="38" height="6" rx="3" fill="#4a2618"/><path d="M42 14h18l-3 30H45z" fill="#e3261b"/><path d="M47 14V4M52 14V2M57 14V6" stroke="#ffc61a" stroke-width="3"/></svg>',
+ yan:'<svg viewBox="0 0 64 48"><path d="M16 14h32l-4 32H20z" fill="#e3261b"/><path d="M22 14V2M28 14V0M34 14V3M40 14V1" stroke="#ffc61a" stroke-width="4"/></svg>',
+ icecek:'<svg viewBox="0 0 64 48"><path d="M20 10h24l-3 36H23z" fill="#fff"/><path d="M21 20h22l-2 26H23z" fill="#3b1f1a"/><path d="M36 10l6-9" stroke="#e3261b" stroke-width="3"/></svg>',
+ sos:'<svg viewBox="0 0 64 48"><rect x="12" y="20" width="16" height="24" rx="5" fill="#e3261b"/><rect x="36" y="20" width="16" height="24" rx="5" fill="#ffc61a"/><path d="M20 20v-8M44 20v-8" stroke="#fff" stroke-width="5"/></svg>'};
+const C=[["et","Et burger"],["tavuk","Tavuk burger"],["menu","Menüler"],["yan","Yan lezzetler"],["icecek","İçecek"],["sos","Soslar"]];
+const P=[
+ ["Kor Klasik","et","150 g köfte, cheddar, karamelize soğan, turşu, Kor sos",395,"Çok satan"],
+ ["Duble Smash","et","2 x 90 g smash köfte, çift cheddar, ince soğan",455,""],
+ ["Közlü Biber","et","150 g köfte, közlenmiş biber, isli peynir, acı mayo",425,"Yeni"],
+ ["Trüflü Mantar","et","150 g köfte, sote mantar, trüf aioli, emmental",465,""],
+ ["Çıtır Tavuk","tavuk","Çıtır tavuk göğsü, coleslaw, turşu, ballı hardal",345,""],
+ ["Acılı Tavuk","tavuk","Baharatlı çıtır tavuk, jalapeño, chipotle sos",365,""],
+ ["İkili Kombo","menu","2 Kor Klasik + 2 patates + 2 içecek",1090,"Fırsat"],
+ ["Öğrenci Menü","menu","Mini burger + patates + içecek (öğrenci kartıyla)",295,""],
+ ["El kesimi patates","yan","Kalın kesim, deniz tuzlu",125,""],
+ ["Soğan halkası","yan","8 adet, çıtır kaplama",135,""],
+ ["Cheddar soslu patates","yan","Erimiş cheddar ve çıtır soğan",165,""],
+ ["Ev yapımı limonata","icecek","400 ml, naneli",95,""],
+ ["Kutu içecek","icecek","330 ml",70,""],
+ ["Kor sos","sos","Ekstra sos porsiyonu",25,""],
+ ["Acı mayo","sos","Ekstra sos porsiyonu",25,""]
+].map(([n,c,d,p,t],id)=>({id,n,c,d,p,t}));
+const MENU=165,canMenu=p=>p.c==='et'||p.c==='tavuk';
+
+$('camps').innerHTML=[["#e3261b","#fff","Sepette %15","Tüm online siparişlerde, kod gerekmez.","Menüye git"],["#ffc61a","#1d1310","Kapıda nakit +%5","Nakit ödeyene sepet indirimine ek indirim.","Sipariş ver"],["#1d1310","#ffc61a","İkili Kombo","2 burger, 2 patates, 2 içecek tek fiyata: 1.090 ₺","Kombo al"]]
+ .map(([b,c,h,p,a])=>`<div class="camp" style="background:${b};color:${c}"><h3>${h}</h3><p style="margin:0">${p}</p><a class="btn" style="border-color:${c};color:${c}" href="#menu">${a}</a></div>`).join('');
+
+let cat='et';
+$('cats').innerHTML=C.map(([k,n])=>`<button class="cat" data-c="${k}" aria-pressed="${k===cat}">${icon[k]}${n}</button>`).join('');
+const draw=()=>{$('grid').innerHTML=P.filter(p=>p.c===cat).map(p=>`<article class="it"><div class="top"><h3>${p.n}</h3>${p.t?`<span class="tag">${p.t}</span>`:''}</div><p>${p.d}</p>
+ ${canMenu(p)?`<label class="menu"><input type="checkbox" data-m="${p.id}"> Menü yap (patates + içecek) +${MENU} ₺</label>`:''}
+ <div class="row"><span class="pr" id="pp${p.id}">${TL(p.p)}</span><button class="btn red" style="min-height:44px" data-add="${p.id}">Sepete ekle</button></div></article>`).join('')};
+draw();
+$('cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;$('cats').querySelectorAll('.cat').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+$('grid').addEventListener('change',e=>{const m=e.target.closest('[data-m]');if(!m)return;const p=P[m.dataset.m];$('pp'+p.id).textContent=TL(p.p+(m.checked?MENU:0))});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const p=P[b.dataset.add],m=b.closest('.it').querySelector('[data-m]')?.checked;
+ add({key:p.id+(m?'m':''),n:p.n+(m?' Menü':''),price:p.p+(m?MENU:0)});b.textContent='Eklendi ✓';setTimeout(()=>b.textContent='Sepete ekle',1100)});
+
+const Z=[["Beyoğlu",500,"30–35 dk"],["Cihangir",500,"30–35 dk"],["Taksim",600,"40–45 dk"],["Kasımpaşa",600,"45–50 dk"],["Şişli",700,"50–55 dk"],["Beşiktaş",700,"50–55 dk"]];
+$('zones').innerHTML=Z.map(([z,m,t])=>`<tr><td>${z}</td><td>${TL(m)}</td><td>${t}</td></tr>`).join('');
+$('zone').innerHTML=Z.map(([z,m,t],i)=>`<option value="${i}">${z} · min ${TL(m)} · ${t}</option>`).join('');
+const PAY=[["nakit","Kapıda nakit (+%5)"],["kart","Kapıda kart"]];let pay='nakit';
+$('pay').innerHTML=PAY.map(([k,n])=>`<button type="button" data-p="${k}" aria-pressed="${k===pay}">${n}</button>`).join('');
+$('pay').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;pay=b.dataset.p;$('pay').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+
+const cart=[];
+const add=it=>{const f=cart.find(c=>c.key===it.key);f?f.q++:cart.push({...it,q:1});render()};
+const render=()=>{const n=cart.reduce((a,c)=>a+c.q,0),sub=cart.reduce((a,c)=>a+c.q*c.price,0),rate=pay==='nakit'?.20:.15,disc=sub*rate,tot=sub-disc;
+ $('cc').textContent=$('cc2').textContent=n;
+ $('items').innerHTML=cart.length?cart.map((c,i)=>`<div class="ci"><div class="t">${c.n}<small>${TL(c.price)}</small></div><button data-q="${i}" data-d="-1" aria-label="Azalt">−</button><b>${c.q}</b><button data-q="${i}" data-d="1" aria-label="Artır">+</button></div>`).join(''):'<p class="note">Sepetin boş. Menüden bir burger seç.</p>';
+ $('dLbl').textContent=`İndirim (%${Math.round(rate*100)})`;$('sSub').textContent=TL(sub);$('sDisc').textContent='−'+TL(disc);$('sTot').textContent=TL(tot);
+ const z=Z[$('zone').value],ok=cart.length&&tot>=z[1];
+ $('warn').textContent=cart.length&&!ok?`${z[0]} için minimum sepet ${TL(z[1])}. ${TL(z[1]-tot)} daha ekle.`:'';
+ const txt=`Merhaba, sipariş vermek istiyorum:\n${cart.map(c=>`• ${c.q} x ${c.n} – ${TL(c.q*c.price)}`).join('\n')}\nBölge: ${z[0]}\nAdres: ${$('caddr').value||'-'}\nÖdeme: ${PAY.find(p=>p[0]===pay)[1]}\nAd: ${$('cname').value||'-'}${$('cnote').value?'\nNot: '+$('cnote').value:''}\nToplam (indirimli): ${TL(tot)}`;
+ $('order').href=ok?WA+encodeURIComponent(txt):'#';$('order').style.opacity=ok?1:.5};
+$('items').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const c=cart[b.dataset.q];c.q+=+b.dataset.d;if(c.q<1)cart.splice(b.dataset.q,1);render()});
+['zone','cname','caddr','cnote'].forEach(i=>$(i).addEventListener('input',render));
+$('order').addEventListener('click',e=>{if($('order').getAttribute('href')==='#'){e.preventDefault();if(!cart.length)$('warn').textContent='Önce sepete bir ürün ekle.'}});
+const root=$('cartRoot'),openCart=()=>{root.classList.add('open');render()};
+document.querySelectorAll('[data-open-cart]').forEach(b=>b.addEventListener('click',openCart));
+root.addEventListener('click',e=>{if(e.target.closest('[data-close]'))root.classList.remove('open')});
+addEventListener('keydown',e=>{if(e.key==='Escape')root.classList.remove('open')});
+render();
+
+const days=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'],td=new Date().getDay();
+$('hours').innerHTML=[1,2,3,4,5,6,0].map(i=>`<li class="${i===td?'today':''}"><span>${days[i]}</span><span>${i>=5||i===6?'11:30 – 02:00':'11:30 – 00:00'}</span></li>`).join('');
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+
+<div id="wademo" hidden style="position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px;font-family:Inter,system-ui,sans-serif">
+ <div style="background:#fff;color:#111;max-width:420px;width:100%;border-radius:14px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.3)">
+  <b style="font-size:17px">Bu bir konsept sitedir</b>
+  <p style="font-size:14px;line-height:1.5;color:#444;margin:8px 0 12px">Gerçek sitede bu mesaj işletmenin WhatsApp hattına hazır olarak gönderilir:</p>
+  <pre id="wademo-t" style="white-space:pre-wrap;background:#e7f8ee;border-radius:10px;padding:12px;font:14px/1.5 Inter,system-ui,sans-serif;margin:0 0 14px;max-height:45vh;overflow:auto"></pre>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button id="wademo-x" style="flex:1;border:0;background:#111;color:#fff;padding:12px;border-radius:10px;font-weight:600;cursor:pointer">Tamam</button><a href="../../index.html#iletisim" style="flex:1;text-align:center;border:2px solid #111;color:#111;padding:10px;border-radius:10px;font-weight:600;text-decoration:none">Bu siteden istiyorum</a></div>
+ </div>
+</div>
+<script>
+(function(){var d=document.getElementById('wademo'),t=document.getElementById('wademo-t');
+function show(h){var q=h.split('?text=')[1];t.textContent=q?decodeURIComponent(q):'Merhaba, bilgi almak istiyorum.';d.hidden=false;d.style.display='flex'}
+function hide(){d.hidden=true;d.style.display='none'}
+document.getElementById('wademo-x').onclick=hide;d.addEventListener('click',function(e){if(e.target===d)hide()});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#wa-demo"]');if(a){e.preventDefault();e.stopPropagation();show(a.getAttribute('href'))}},true);
+window.addEventListener('hashchange',function(){if(location.hash.indexOf('#wa-demo')===0){show(location.hash);history.replaceState(null,'',location.pathname)}});
+})();
+</script>
+</body>
+</html>
