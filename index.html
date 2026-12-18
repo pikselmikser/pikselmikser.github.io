@@ -1,617 +1,234 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-kok="">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
-<!-- ===== SEO: temel ===== -->
-<title>Pikselmikser — Kreatif Dijital Ajans | İstanbul</title>
-<meta name="description" content="Pikselmikser; kurumsal kimlik, kreatif tasarım, dijital reklam, prodüksiyon ve sosyal medyayı tek ekipte toplayan İstanbul merkezli kreatif ajans. Projeni anlat, iki gün içinde dönelim.">
-<link rel="canonical" href="https://pikselmikser.com/">
-<meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#E8940D">
-
-<!-- ===== SEO: paylaşım kartları ===== -->
-<meta property="og:type" content="website">
-<meta property="og:locale" content="tr_TR">
-<meta property="og:site_name" content="Pikselmikser">
-<meta property="og:title" content="Pikselmikser — Kreatif Dijital Ajans">
-<meta property="og:description" content="Kurumsal kimlikten kampanyaya, prodüksiyondan sosyal medyaya. Tek ekip, beş disiplin.">
-<meta property="og:url" content="https://pikselmikser.com/">
-<meta property="og:image" content="https://pikselmikser.com/og.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Pikselmikser — Kreatif Dijital Ajans">
-<meta name="twitter:description" content="Kurumsal kimlikten kampanyaya, prodüksiyondan sosyal medyaya. Tek ekip, beş disiplin.">
-<meta name="twitter:image" content="https://pikselmikser.com/og.png">
-
-<link rel="icon" href="pimi.png" type="image/png">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-<style>
-:root{
-  --orange:#E8940D;               /* marka turuncusu */
-  --red:#E8392A;                  /* logo gölge kırmızısı */
-  --warm:#F5B342;                 /* açık ton, ince vurgular için */
-  --black:#0A0A0A;
-  --white:#FFFFFF;
-  --smoke:#F4F2EE;
-
-  --display:"Poppins",-apple-system,"Segoe UI",sans-serif;
-  --body:"Poppins",-apple-system,"Segoe UI",sans-serif;
-  --mono:"Poppins",-apple-system,"Segoe UI",sans-serif;
-
-  --u:8px;                        /* piksel birimi — her ölçü bunun katı */
-  --pad:clamp(16px,5vw,64px);
-}
-
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;background:var(--white);color:var(--black);
-  font-family:var(--body);font-size:17px;line-height:1.6;
-  -webkit-font-smoothing:antialiased;
-}
-h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.04em;line-height:.98;margin:0}
-p{margin:0}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
-::selection{background:var(--orange);color:var(--white)}
-
-.mono{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
-.notch{
-  clip-path:polygon(
-    0 8px, 8px 8px, 8px 0,
-    calc(100% - 8px) 0, calc(100% - 8px) 8px, 100% 8px,
-    100% calc(100% - 8px), calc(100% - 8px) calc(100% - 8px), calc(100% - 8px) 100%,
-    8px 100%, 8px calc(100% - 8px), 0 calc(100% - 8px));
-}
-
-/* ---------- BUTON ---------- */
-.btn{
-  display:inline-block;text-decoration:none;cursor:pointer;
-  font-family:var(--mono);font-size:13px;font-weight:500;
-  letter-spacing:.1em;text-transform:uppercase;
-  padding:16px 24px;border:none;
-  transition:transform .12s steps(2),box-shadow .12s steps(2);
-}
-.btn--orange{background:var(--orange);color:var(--white);box-shadow:-6px 6px 0 var(--red)}
-.btn--white{background:var(--white);color:var(--black);box-shadow:-6px 6px 0 var(--red)}
-.btn--black{background:var(--black);color:var(--white);box-shadow:-6px 6px 0 var(--red)}
-.btn:hover{transform:translate(-3px,3px)}
-.btn:hover{box-shadow:-3px 3px 0 var(--red)}
-
-/* ---------- NAV ---------- */
-.nav{
-  position:sticky;top:0;z-index:60;
-  display:flex;align-items:center;gap:32px;
-  padding:12px var(--pad);
-  background:var(--black);color:var(--white);
-}
-.brand{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none}
-.brand img{display:block;width:32px;height:32px;image-rendering:pixelated}
-.brand b{font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.03em}
-.nav-links{display:flex;gap:28px}
-.nav-links a{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding-bottom:2px;border-bottom:2px solid transparent}
-.nav-links a:hover{border-bottom-color:var(--orange)}
-.nav .btn{padding:11px 18px;font-size:12px}
-@media(max-width:820px){.nav-links{display:none}}
-
-/* ---------- HERO ---------- */
-.hero{position:relative;background:var(--black);color:var(--white);overflow:hidden;padding:clamp(56px,11vh,112px) var(--pad) clamp(48px,8vh,88px)}
-#grid{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.hero__in{position:relative;max-width:1240px;margin:0 auto}
-.hero__eyebrow{color:var(--warm);margin-bottom:24px}
-.hero h1{font-size:clamp(44px,10vw,140px);max-width:15ch}
-.hero h1 em{
-  font-style:normal;color:var(--orange);
-  text-shadow:-.06em .06em 0 var(--red);   /* logodaki kaydırılmış gölge */
-}
-.hero__lead{max-width:40ch;margin-top:32px;font-size:clamp(16px,1.8vw,21px);color:rgba(255,255,255,.75)}
-.hero__cta{display:flex;flex-wrap:wrap;gap:16px;margin-top:40px}
-.hero__foot{
-  display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;
-  margin-top:clamp(56px,9vh,96px);padding-top:24px;
-  border-top:2px solid rgba(255,255,255,.2);
-}
-.hero__foot span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55)}
-.hero__foot b{color:var(--warm);font-weight:500}
-
-/* ---------- BÖLÜM KABUĞU ---------- */
-.sec{padding:clamp(72px,10vw,136px) var(--pad)}
-.sec__in{max-width:1240px;margin:0 auto}
-.sec__head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(40px,6vw,72px)}
-.sec__head h2{font-size:clamp(36px,6vw,80px)}
-.kicker{display:flex;align-items:center;gap:10px;margin-bottom:16px;color:var(--orange)}
-.kicker i{display:block;width:12px;height:12px;background:var(--orange);animation:blink 1.2s steps(1) infinite}
-@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
-.sec__note{max-width:30ch;font-size:15px;opacity:.65}
-
-/* ---------- HİZMETLER ---------- */
-.svc{background:var(--smoke)}
-.svc__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--u)}
-.svc__item{
-  background:var(--white);padding:32px 28px 28px;
-  border:2px solid var(--black);
-  display:flex;flex-direction:column;min-height:248px;
-  transition:background .15s steps(2),color .15s steps(2);
-}
-.svc__item:hover{background:var(--orange);color:var(--white);border-color:var(--orange)}
-.svc__px{display:grid;grid-template-columns:repeat(3,10px);gap:3px;margin-bottom:24px}
-.svc__px i{display:block;width:10px;height:10px;background:var(--black)}
-.svc__item:hover .svc__px i{background:var(--white)}
-.svc__px i.off{background:transparent}
-.svc__item h3{font-size:clamp(21px,2.2vw,28px);margin-bottom:12px}
-.svc__item p{font-size:15px;opacity:.72}
-.svc__item:hover p{opacity:.95}
-.svc__item span{margin-top:auto;padding-top:20px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.45}
-.svc__item:hover span{opacity:.85}
-@media(max-width:960px){.svc__grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){.svc__grid{grid-template-columns:1fr}}
-
-/* ---------- İŞLER ---------- */
-.work{background:var(--black);color:var(--white)}
-.work .sec__note{opacity:.55}
-.work__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--u)}
-.case{text-decoration:none;display:block;background:#141414;padding:var(--u)}
-.case__art{aspect-ratio:4/3;position:relative;overflow:hidden;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(6,1fr)}
-.case__art i{display:block;background:var(--orange);opacity:0;transition:opacity .18s steps(2)}
-.case:hover .case__art i{opacity:1}
-.case__art b{
-  position:absolute;inset:0;display:grid;place-items:center;
-  font-family:var(--display);font-weight:800;
-  font-size:clamp(22px,2.6vw,34px);letter-spacing:-.03em;
-  background:var(--red);color:var(--white);
-  transition:background .18s steps(2);
-}
-.case:hover .case__art b{background:transparent;color:var(--white)}
-.case__meta{display:flex;justify-content:space-between;gap:16px;padding:16px 8px 8px}
-.case__meta p{font-size:14.5px;opacity:.7}
-.case__meta span{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.45;white-space:nowrap}
-@media(max-width:960px){.work__grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){.work__grid{grid-template-columns:1fr}}
-
-/* ---------- SSS ---------- */
-.faq{background:var(--white)}
-.faq__list{border-top:2px solid var(--black)}
-.faq details{border-bottom:2px solid var(--black)}
-.faq summary{
-  list-style:none;cursor:pointer;padding:24px 0;
-  display:flex;align-items:center;gap:16px;
-  font-family:var(--display);font-weight:700;
-  font-size:clamp(18px,2.2vw,26px);letter-spacing:-.02em;
-}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::before{content:"";flex:0 0 auto;width:14px;height:14px;background:var(--orange)}
-.faq details[open] summary::before{background:var(--black)}
-.faq details p{padding:0 0 24px 30px;max-width:62ch;font-size:16px;opacity:.75}
-
-/* ---------- İLETİŞİM ---------- */
-.contact{background:var(--orange);color:var(--white)}
-.contact__grid{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(32px,6vw,80px)}
-@media(max-width:900px){.contact__grid{grid-template-columns:1fr}}
-.contact .kicker{color:var(--black)}
-.contact .kicker i{background:var(--black)}
-.contact__aside p{max-width:30ch;margin-top:24px}
-.contact__lines{margin-top:32px;font-family:var(--mono);font-size:13.5px;line-height:2.1}
-.contact__lines a{text-decoration:none;border-bottom:2px solid rgba(255,255,255,.5)}
-.contact__lines a:hover{border-bottom-color:var(--white)}
-
-.form{background:var(--white);color:var(--black);padding:clamp(24px,3.5vw,40px);box-shadow:10px 10px 0 var(--black)}
-.f{margin-bottom:20px}
-.f label,.f-legend{display:block;margin-bottom:8px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
-.f input,.f select,.f textarea{
-  width:100%;font-family:var(--body);font-size:16px;color:var(--black);
-  background:var(--smoke);border:2px solid var(--black);border-radius:0;padding:13px 14px;
-}
-.f textarea{min-height:112px;resize:vertical}
-.f input:focus,.f select:focus,.f textarea:focus{background:var(--white)}
-.f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media(max-width:540px){.f-row{grid-template-columns:1fr}}
-fieldset{border:0;margin:0 0 24px;padding:0}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip input{position:absolute;opacity:0;width:0;height:0}
-.chip span{display:inline-block;cursor:pointer;font-family:var(--mono);font-size:12px;padding:9px 14px;border:2px solid var(--black)}
-.chip input:checked+span{background:var(--black);color:var(--white)}
-.chip input:focus-visible+span{outline:3px solid var(--orange);outline-offset:2px}
-.form .btn{width:100%;text-align:center}
-.form__msg{margin-top:16px;padding:14px;border:2px dashed var(--black);font-family:var(--mono);font-size:12.5px;display:none}
-.form__msg.on{display:block;background:var(--warm)}
-
-/* ---------- FOOTER ---------- */
-.foot{background:var(--black);color:var(--white);padding:48px var(--pad) 40px}
-.foot__in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
-.foot__nav{display:flex;flex-wrap:wrap;gap:20px}
-.foot a{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;opacity:.65}
-.foot a:hover{opacity:1;color:var(--warm)}
-.foot small{font-family:var(--mono);font-size:11px;letter-spacing:.08em;opacity:.4}
-
-@media(prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important;scroll-behavior:auto}
-}
-</style>
+<title>Piksel Mikser · İşletmenize özel web sitesi</title>
+<meta name="description" content="Piksel Mikser, İstanbul'daki küçük işletmeler için mobil uyumlu, siparişi WhatsApp'a düşüren web siteleri kurar.">
+<link rel="icon" href="img/logo.png">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
 
-<a class="skip" href="#icerik" style="position:absolute;left:-9999px">İçeriğe geç</a>
-
-<nav class="nav" aria-label="Ana menü">
-  <a class="brand" href="#top" aria-label="Pikselmikser ana sayfa">
-    <img src="pimi.png" alt="" width="32" height="32" onerror="this.style.display='none'">
-    <b>Pikselmikser</b>
-  </a>
-  <div class="nav-links">
-    <a href="#hizmetler">Hizmetler</a>
-    <a href="#isler">İşler</a>
-    <a href="#sss">SSS</a>
-  </div>
-  <a class="btn btn--orange" href="#iletisim">Projeni anlat</a>
-</nav>
-
-<main id="icerik">
-
-<header class="hero" id="top">
-  <canvas id="grid" aria-hidden="true"></canvas>
-  <div class="hero__in">
-    <p class="mono hero__eyebrow">İstanbul · Kreatif dijital ajans</p>
-    <h1>Pikselleri karıştırır,<br><em>marka</em> çıkarırız.</h1>
-    <p class="hero__lead">Logodan reklam filmine kadar her şey aynı ekipte. Brief'i anlat, gerisini biz halledelim.</p>
-    <div class="hero__cta">
-      <a class="btn btn--orange" href="#iletisim">Projeni anlat</a>
-      <a class="btn btn--white" href="#isler">İşleri gör</a>
-    </div>
-    <div class="hero__foot">
-      <span><b>40+</b> marka</span>
-      <span><b>5</b> disiplin</span>
-      <span><b>2 gün</b> içinde ilk dönüş</span>
-    </div>
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="#"><img src="img/logo.png" alt="PI MI logo"><span>Piksel Mikser</span></a>
+    <nav class="nav">
+      <a href="#hizmetler">Hizmetler</a>
+      <a href="projeler.html">Projeler</a>
+      <a href="#ornekler">Örnekler</a>
+      <a href="#kampanya">Kampanya</a>
+      <a class="btn-s" href="mailto:pikselmikser@gmail.com?subject=Web%20sitesi%20hakk%C4%B1nda">İletişim</a>
+    </nav>
   </div>
 </header>
 
-<section class="sec svc" id="hizmetler" aria-labelledby="h-hizmetler">
-  <div class="sec__in">
-    <div class="sec__head">
-      <div>
-        <p class="kicker mono"><i aria-hidden="true"></i>Hizmetler</p>
-        <h2 id="h-hizmetler">Ne yapıyoruz?</h2>
+<section class="hero">
+
+  <div class="wrap">
+    <div>
+      <span class="tag"><i></i>İSTANBUL · WEB TASARIM</span>
+      <h1>Siparişleriniz DM'de <span class="vurgu">kaybolmasın.</span></h1>
+      <p class="lead">İşletmenize özel, telefonda kusursuz açılan ve siparişi doğrudan WhatsApp'ınıza düşüren web siteleri kuruyoruz.</p>
+      <div class="cta">
+        <a class="btn btn-ana" href="mailto:pikselmikser@gmail.com?subject=Web%20sitesi%20hakk%C4%B1nda">İletişime geç <span style="color:var(--sari)">→</span></a>
+        <a class="btn btn-ikinci" href="#ornekler">Örnek siteleri gör</a>
       </div>
-      <p class="sec__note">Beşini ayrı ayrı da yaparız, hepsini birden de. Çoğu marka ikisiyle başlıyor.</p>
+      <div class="mini"><span>Komisyon yok</span><span>Mobil uyumlu</span><span>Önce örnek, sonra karar</span></div>
     </div>
 
-    <div class="svc__grid">
-      <article class="svc__item">
-        <div class="svc__px" aria-hidden="true"><i></i><i></i><i class="off"></i><i></i><i class="off"></i><i></i><i></i><i></i><i></i></div>
-        <h3>Kurumsal kimlik</h3>
-        <p>Logo, renk, tipografi ve markanı tek başına kullanabileceğin bir kılavuz.</p>
-        <span>Logo · Kılavuz</span>
-      </article>
+    <div class="sahne">
+      <img src="img/maskot.webp" alt="Piksel Mikser maskotu, elinde sipariş gelen telefonla" width="900" height="605">
+    </div>
+  </div>
+</section>
 
-      <article class="svc__item">
-        <div class="svc__px" aria-hidden="true"><i></i><i class="off"></i><i></i><i></i><i></i><i></i><i class="off"></i><i></i><i class="off"></i></div>
-        <h3>Kreatif tasarım</h3>
-        <p>Kampanya fikri, ambalaj, afiş, dijital görsel. Fikirden baskıya kadar.</p>
-        <span>Konsept · Ambalaj</span>
-      </article>
+<div class="serit" aria-hidden="true"><div>
+  <span>WEB SİTESİ</span><span>E-TİCARET</span><span>SİPARİŞ SAYFASI</span><span>MENÜ & REZERVASYON</span><span>KURUMSAL KİMLİK</span><span>SOSYAL MEDYA</span>
+  <span>WEB SİTESİ</span><span>E-TİCARET</span><span>SİPARİŞ SAYFASI</span><span>MENÜ & REZERVASYON</span><span>KURUMSAL KİMLİK</span><span>SOSYAL MEDYA</span>
+</div></div>
 
-      <article class="svc__item">
-        <div class="svc__px" aria-hidden="true"><i class="off"></i><i></i><i></i><i></i><i></i><i class="off"></i><i></i><i></i><i></i></div>
-        <h3>Dijital reklam</h3>
-        <p>Meta ve Google kampanyaları, medya planı, her ay anlaşılır bir rapor.</p>
-        <span>Performans · Rapor</span>
-      </article>
 
-      <article class="svc__item">
-        <div class="svc__px" aria-hidden="true"><i></i><i></i><i></i><i class="off"></i><i></i><i class="off"></i><i></i><i></i><i></i></div>
-        <h3>Prodüksiyon</h3>
-        <p>Reklam filmi, ürün fotoğrafı, kısa video. Çekim ve kurgu bizden.</p>
-        <span>Film · Fotoğraf</span>
+<section class="bolum" id="hizmetler">
+  <div class="wrap">
+    <div class="bas">
+      <div><span class="ust">HİZMETLER</span><h2>İşletmenize ne lazımsa, tek elden.</h2></div>
+      <p>Odağımız küçük işletmelerin web sitesi. Logodan sosyal medyaya kadar markanın geri kalanını da aynı ekipten alırsınız.</p>
+    </div>
+    <div class="kartlar">
+      <article class="kart buyuk">
+        <span class="no">01</span>
+        <svg viewBox="0 0 11 12" aria-hidden="true"><rect x="2" y="0" width="1" height="1" fill="#1E1A16"/><rect x="3" y="0" width="1" height="1" fill="#1E1A16"/><rect x="4" y="0" width="1" height="1" fill="#1E1A16"/><rect x="5" y="0" width="1" height="1" fill="#1E1A16"/><rect x="6" y="0" width="1" height="1" fill="#1E1A16"/><rect x="7" y="0" width="1" height="1" fill="#1E1A16"/><rect x="8" y="0" width="1" height="1" fill="#1E1A16"/><rect x="1" y="1" width="1" height="1" fill="#1E1A16"/><rect x="2" y="1" width="1" height="1" fill="#1E1A16"/><rect x="8" y="1" width="1" height="1" fill="#1E1A16"/><rect x="9" y="1" width="1" height="1" fill="#1E1A16"/><rect x="1" y="2" width="1" height="1" fill="#1E1A16"/><rect x="3" y="2" width="1" height="1" fill="#FFF6E3"/><rect x="4" y="2" width="1" height="1" fill="#FFF6E3"/><rect x="5" y="2" width="1" height="1" fill="#FFF6E3"/><rect x="6" y="2" width="1" height="1" fill="#FFF6E3"/><rect x="7" y="2" width="1" height="1" fill="#FFF6E3"/><rect x="9" y="2" width="1" height="1" fill="#1E1A16"/><rect x="1" y="3" width="1" height="1" fill="#1E1A16"/><rect x="3" y="3" width="1" height="1" fill="#FFF6E3"/><rect x="4" y="3" width="1" height="1" fill="#38d26b"/><rect x="5" y="3" width="1" height="1" fill="#38d26b"/><rect x="6" y="3" width="1" height="1" fill="#38d26b"/><rect x="7" y="3" width="1" height="1" fill="#FFF6E3"/><rect x="9" y="3" width="1" height="1" fill="#1E1A16"/><rect x="1" y="4" width="1" height="1" fill="#1E1A16"/><rect x="3" y="4" width="1" height="1" fill="#FFF6E3"/><rect x="4" y="4" width="1" height="1" fill="#FFF6E3"/><rect x="5" y="4" width="1" height="1" fill="#FFF6E3"/><rect x="6" y="4" width="1" height="1" fill="#FFF6E3"/><rect x="7" y="4" width="1" height="1" fill="#FFF6E3"/><rect x="9" y="4" width="1" height="1" fill="#1E1A16"/><rect x="1" y="5" width="1" height="1" fill="#1E1A16"/><rect x="3" y="5" width="1" height="1" fill="#FFF6E3"/><rect x="4" y="5" width="1" height="1" fill="#F9B410"/><rect x="5" y="5" width="1" height="1" fill="#F9B410"/><rect x="6" y="5" width="1" height="1" fill="#F9B410"/><rect x="7" y="5" width="1" height="1" fill="#FFF6E3"/><rect x="9" y="5" width="1" height="1" fill="#1E1A16"/><rect x="1" y="6" width="1" height="1" fill="#1E1A16"/><rect x="3" y="6" width="1" height="1" fill="#FFF6E3"/><rect x="4" y="6" width="1" height="1" fill="#FFF6E3"/><rect x="5" y="6" width="1" height="1" fill="#FFF6E3"/><rect x="6" y="6" width="1" height="1" fill="#FFF6E3"/><rect x="7" y="6" width="1" height="1" fill="#FFF6E3"/><rect x="9" y="6" width="1" height="1" fill="#1E1A16"/><rect x="1" y="7" width="1" height="1" fill="#1E1A16"/><rect x="3" y="7" width="1" height="1" fill="#FFF6E3"/><rect x="4" y="7" width="1" height="1" fill="#EC6624"/><rect x="5" y="7" width="1" height="1" fill="#EC6624"/><rect x="6" y="7" width="1" height="1" fill="#EC6624"/><rect x="7" y="7" width="1" height="1" fill="#FFF6E3"/><rect x="9" y="7" width="1" height="1" fill="#1E1A16"/><rect x="1" y="8" width="1" height="1" fill="#1E1A16"/><rect x="3" y="8" width="1" height="1" fill="#FFF6E3"/><rect x="4" y="8" width="1" height="1" fill="#FFF6E3"/><rect x="5" y="8" width="1" height="1" fill="#FFF6E3"/><rect x="6" y="8" width="1" height="1" fill="#FFF6E3"/><rect x="7" y="8" width="1" height="1" fill="#FFF6E3"/><rect x="9" y="8" width="1" height="1" fill="#1E1A16"/><rect x="1" y="9" width="1" height="1" fill="#1E1A16"/><rect x="3" y="9" width="1" height="1" fill="#FFF6E3"/><rect x="4" y="9" width="1" height="1" fill="#FFF6E3"/><rect x="5" y="9" width="1" height="1" fill="#FFF6E3"/><rect x="6" y="9" width="1" height="1" fill="#FFF6E3"/><rect x="7" y="9" width="1" height="1" fill="#FFF6E3"/><rect x="9" y="9" width="1" height="1" fill="#1E1A16"/><rect x="1" y="10" width="1" height="1" fill="#1E1A16"/><rect x="2" y="10" width="1" height="1" fill="#1E1A16"/><rect x="5" y="10" width="1" height="1" fill="#1E1A16"/><rect x="8" y="10" width="1" height="1" fill="#1E1A16"/><rect x="9" y="10" width="1" height="1" fill="#1E1A16"/><rect x="2" y="11" width="1" height="1" fill="#1E1A16"/><rect x="3" y="11" width="1" height="1" fill="#1E1A16"/><rect x="4" y="11" width="1" height="1" fill="#1E1A16"/><rect x="5" y="11" width="1" height="1" fill="#1E1A16"/><rect x="6" y="11" width="1" height="1" fill="#1E1A16"/><rect x="7" y="11" width="1" height="1" fill="#1E1A16"/><rect x="8" y="11" width="1" height="1" fill="#1E1A16"/></svg>
+        <h3>İşletmenize özel web sitesi</h3>
+        <p>Menünüz, ürünleriniz ve iletişim bilgileriniz tek adreste. Müşteri telefondan açar, seçer, sipariş WhatsApp'ınıza düşer.</p>
+        <ul>
+          <li>Telefonda kusursuz açılır</li>
+          <li>Sipariş ve rezervasyon WhatsApp'a gelir</li>
+          <li>Google'da bulunabilir yapı, komisyon yok</li>
+          <li>Kendi alan adınızla, genellikle 1–2 haftada yayında</li>
+        </ul>
+        <div class="alt"><span class="fiyat">İşletmenize özel teklif</span><a class="ok-link" href="#ornekler">Örnekleri gör →</a></div>
       </article>
-
-      <article class="svc__item">
-        <div class="svc__px" aria-hidden="true"><i></i><i class="off"></i><i></i><i class="off"></i><i></i><i></i><i></i><i></i><i class="off"></i></div>
-        <h3>Sosyal medya</h3>
-        <p>İçerik takvimi, topluluk yönetimi, influencer iş birlikleri.</p>
-        <span>İçerik · İş birliği</span>
+      <article class="kart">
+        <span class="no">02</span>
+        <svg viewBox="0 0 12 10" aria-hidden="true"><rect x="0" y="0" width="1" height="1" fill="#1E1A16"/><rect x="1" y="0" width="1" height="1" fill="#1E1A16"/><rect x="2" y="1" width="1" height="1" fill="#1E1A16"/><rect x="2" y="2" width="1" height="1" fill="#1E1A16"/><rect x="3" y="2" width="1" height="1" fill="#1E1A16"/><rect x="4" y="2" width="1" height="1" fill="#1E1A16"/><rect x="5" y="2" width="1" height="1" fill="#1E1A16"/><rect x="6" y="2" width="1" height="1" fill="#1E1A16"/><rect x="7" y="2" width="1" height="1" fill="#1E1A16"/><rect x="8" y="2" width="1" height="1" fill="#1E1A16"/><rect x="9" y="2" width="1" height="1" fill="#1E1A16"/><rect x="10" y="2" width="1" height="1" fill="#1E1A16"/><rect x="11" y="2" width="1" height="1" fill="#1E1A16"/><rect x="2" y="3" width="1" height="1" fill="#1E1A16"/><rect x="3" y="3" width="1" height="1" fill="#F9B410"/><rect x="4" y="3" width="1" height="1" fill="#F9B410"/><rect x="5" y="3" width="1" height="1" fill="#F9B410"/><rect x="6" y="3" width="1" height="1" fill="#F9B410"/><rect x="7" y="3" width="1" height="1" fill="#F9B410"/><rect x="8" y="3" width="1" height="1" fill="#F9B410"/><rect x="9" y="3" width="1" height="1" fill="#F9B410"/><rect x="10" y="3" width="1" height="1" fill="#1E1A16"/><rect x="2" y="4" width="1" height="1" fill="#1E1A16"/><rect x="3" y="4" width="1" height="1" fill="#F9B410"/><rect x="4" y="4" width="1" height="1" fill="#F9B410"/><rect x="5" y="4" width="1" height="1" fill="#F9B410"/><rect x="6" y="4" width="1" height="1" fill="#F9B410"/><rect x="7" y="4" width="1" height="1" fill="#F9B410"/><rect x="8" y="4" width="1" height="1" fill="#F9B410"/><rect x="9" y="4" width="1" height="1" fill="#F9B410"/><rect x="10" y="4" width="1" height="1" fill="#1E1A16"/><rect x="3" y="5" width="1" height="1" fill="#1E1A16"/><rect x="4" y="5" width="1" height="1" fill="#F9B410"/><rect x="5" y="5" width="1" height="1" fill="#F9B410"/><rect x="6" y="5" width="1" height="1" fill="#F9B410"/><rect x="7" y="5" width="1" height="1" fill="#F9B410"/><rect x="8" y="5" width="1" height="1" fill="#F9B410"/><rect x="9" y="5" width="1" height="1" fill="#1E1A16"/><rect x="3" y="6" width="1" height="1" fill="#1E1A16"/><rect x="4" y="6" width="1" height="1" fill="#1E1A16"/><rect x="5" y="6" width="1" height="1" fill="#1E1A16"/><rect x="6" y="6" width="1" height="1" fill="#1E1A16"/><rect x="7" y="6" width="1" height="1" fill="#1E1A16"/><rect x="8" y="6" width="1" height="1" fill="#1E1A16"/><rect x="9" y="6" width="1" height="1" fill="#1E1A16"/><rect x="4" y="8" width="1" height="1" fill="#1E1A16"/><rect x="5" y="8" width="1" height="1" fill="#1E1A16"/><rect x="8" y="8" width="1" height="1" fill="#1E1A16"/><rect x="9" y="8" width="1" height="1" fill="#1E1A16"/><rect x="4" y="9" width="1" height="1" fill="#1E1A16"/><rect x="5" y="9" width="1" height="1" fill="#1E1A16"/><rect x="8" y="9" width="1" height="1" fill="#1E1A16"/><rect x="9" y="9" width="1" height="1" fill="#1E1A16"/></svg>
+        <h3>E-ticaret ve sipariş sayfası</h3>
+        <p>Ürün kataloğu, sepet ve teslimat bölgeleri. Pastane, butik ve kafeler için.</p>
       </article>
-
-      <article class="svc__item">
-        <div class="svc__px" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <h3>Hepsi birden</h3>
-        <p>Sıfırdan marka kuruyorsan tek paket. Tek muhatap, tek takvim.</p>
-        <span>Tam paket</span>
+      <article class="kart">
+        <span class="no">03</span>
+        <svg viewBox="0 0 12 12" aria-hidden="true"><rect x="3" y="0" width="1" height="1" fill="#1E1A16"/><rect x="4" y="0" width="1" height="1" fill="#1E1A16"/><rect x="5" y="0" width="1" height="1" fill="#1E1A16"/><rect x="6" y="0" width="1" height="1" fill="#1E1A16"/><rect x="7" y="0" width="1" height="1" fill="#1E1A16"/><rect x="8" y="0" width="1" height="1" fill="#1E1A16"/><rect x="2" y="1" width="1" height="1" fill="#1E1A16"/><rect x="3" y="1" width="1" height="1" fill="#FFF6E3"/><rect x="4" y="1" width="1" height="1" fill="#FFF6E3"/><rect x="5" y="1" width="1" height="1" fill="#FFF6E3"/><rect x="6" y="1" width="1" height="1" fill="#FFF6E3"/><rect x="7" y="1" width="1" height="1" fill="#FFF6E3"/><rect x="8" y="1" width="1" height="1" fill="#FFF6E3"/><rect x="9" y="1" width="1" height="1" fill="#1E1A16"/><rect x="10" y="1" width="1" height="1" fill="#1E1A16"/><rect x="1" y="2" width="1" height="1" fill="#1E1A16"/><rect x="2" y="2" width="1" height="1" fill="#FFF6E3"/><rect x="3" y="2" width="1" height="1" fill="#EC6624"/><rect x="4" y="2" width="1" height="1" fill="#EC6624"/><rect x="5" y="2" width="1" height="1" fill="#FFF6E3"/><rect x="6" y="2" width="1" height="1" fill="#FFF6E3"/><rect x="7" y="2" width="1" height="1" fill="#38d26b"/><rect x="8" y="2" width="1" height="1" fill="#38d26b"/><rect x="9" y="2" width="1" height="1" fill="#FFF6E3"/><rect x="10" y="2" width="1" height="1" fill="#FFF6E3"/><rect x="11" y="2" width="1" height="1" fill="#1E1A16"/><rect x="0" y="3" width="1" height="1" fill="#1E1A16"/><rect x="1" y="3" width="1" height="1" fill="#FFF6E3"/><rect x="2" y="3" width="1" height="1" fill="#FFF6E3"/><rect x="3" y="3" width="1" height="1" fill="#EC6624"/><rect x="4" y="3" width="1" height="1" fill="#EC6624"/><rect x="5" y="3" width="1" height="1" fill="#FFF6E3"/><rect x="6" y="3" width="1" height="1" fill="#FFF6E3"/><rect x="7" y="3" width="1" height="1" fill="#38d26b"/><rect x="8" y="3" width="1" height="1" fill="#38d26b"/><rect x="9" y="3" width="1" height="1" fill="#FFF6E3"/><rect x="10" y="3" width="1" height="1" fill="#FFF6E3"/><rect x="11" y="3" width="1" height="1" fill="#1E1A16"/><rect x="0" y="4" width="1" height="1" fill="#1E1A16"/><rect x="1" y="4" width="1" height="1" fill="#FFF6E3"/><rect x="2" y="4" width="1" height="1" fill="#FFF6E3"/><rect x="3" y="4" width="1" height="1" fill="#FFF6E3"/><rect x="4" y="4" width="1" height="1" fill="#FFF6E3"/><rect x="5" y="4" width="1" height="1" fill="#FFF6E3"/><rect x="6" y="4" width="1" height="1" fill="#FFF6E3"/><rect x="7" y="4" width="1" height="1" fill="#FFF6E3"/><rect x="8" y="4" width="1" height="1" fill="#FFF6E3"/><rect x="9" y="4" width="1" height="1" fill="#FFF6E3"/><rect x="10" y="4" width="1" height="1" fill="#FFF6E3"/><rect x="11" y="4" width="1" height="1" fill="#1E1A16"/><rect x="0" y="5" width="1" height="1" fill="#1E1A16"/><rect x="1" y="5" width="1" height="1" fill="#FFF6E3"/><rect x="2" y="5" width="1" height="1" fill="#3d7bf5"/><rect x="3" y="5" width="1" height="1" fill="#3d7bf5"/><rect x="4" y="5" width="1" height="1" fill="#FFF6E3"/><rect x="5" y="5" width="1" height="1" fill="#FFF6E3"/><rect x="6" y="5" width="1" height="1" fill="#FFF6E3"/><rect x="7" y="5" width="1" height="1" fill="#FFF6E3"/><rect x="9" y="5" width="1" height="1" fill="#1E1A16"/><rect x="10" y="5" width="1" height="1" fill="#1E1A16"/><rect x="0" y="6" width="1" height="1" fill="#1E1A16"/><rect x="1" y="6" width="1" height="1" fill="#FFF6E3"/><rect x="2" y="6" width="1" height="1" fill="#3d7bf5"/><rect x="3" y="6" width="1" height="1" fill="#3d7bf5"/><rect x="4" y="6" width="1" height="1" fill="#FFF6E3"/><rect x="5" y="6" width="1" height="1" fill="#FFF6E3"/><rect x="6" y="6" width="1" height="1" fill="#FFF6E3"/><rect x="7" y="6" width="1" height="1" fill="#1E1A16"/><rect x="0" y="7" width="1" height="1" fill="#1E1A16"/><rect x="1" y="7" width="1" height="1" fill="#FFF6E3"/><rect x="2" y="7" width="1" height="1" fill="#FFF6E3"/><rect x="3" y="7" width="1" height="1" fill="#FFF6E3"/><rect x="4" y="7" width="1" height="1" fill="#FFF6E3"/><rect x="5" y="7" width="1" height="1" fill="#FFF6E3"/><rect x="6" y="7" width="1" height="1" fill="#FFF6E3"/><rect x="7" y="7" width="1" height="1" fill="#1E1A16"/><rect x="1" y="8" width="1" height="1" fill="#1E1A16"/><rect x="2" y="8" width="1" height="1" fill="#FFF6E3"/><rect x="3" y="8" width="1" height="1" fill="#e8392a"/><rect x="4" y="8" width="1" height="1" fill="#e8392a"/><rect x="5" y="8" width="1" height="1" fill="#FFF6E3"/><rect x="6" y="8" width="1" height="1" fill="#FFF6E3"/><rect x="7" y="8" width="1" height="1" fill="#FFF6E3"/><rect x="8" y="8" width="1" height="1" fill="#1E1A16"/><rect x="9" y="8" width="1" height="1" fill="#1E1A16"/><rect x="1" y="9" width="1" height="1" fill="#1E1A16"/><rect x="2" y="9" width="1" height="1" fill="#FFF6E3"/><rect x="3" y="9" width="1" height="1" fill="#e8392a"/><rect x="4" y="9" width="1" height="1" fill="#e8392a"/><rect x="5" y="9" width="1" height="1" fill="#FFF6E3"/><rect x="6" y="9" width="1" height="1" fill="#F9B410"/><rect x="7" y="9" width="1" height="1" fill="#F9B410"/><rect x="8" y="9" width="1" height="1" fill="#FFF6E3"/><rect x="9" y="9" width="1" height="1" fill="#FFF6E3"/><rect x="10" y="9" width="1" height="1" fill="#1E1A16"/><rect x="2" y="10" width="1" height="1" fill="#1E1A16"/><rect x="3" y="10" width="1" height="1" fill="#1E1A16"/><rect x="4" y="10" width="1" height="1" fill="#FFF6E3"/><rect x="5" y="10" width="1" height="1" fill="#FFF6E3"/><rect x="6" y="10" width="1" height="1" fill="#F9B410"/><rect x="7" y="10" width="1" height="1" fill="#F9B410"/><rect x="8" y="10" width="1" height="1" fill="#FFF6E3"/><rect x="9" y="10" width="1" height="1" fill="#FFF6E3"/><rect x="10" y="10" width="1" height="1" fill="#1E1A16"/><rect x="4" y="11" width="1" height="1" fill="#1E1A16"/><rect x="5" y="11" width="1" height="1" fill="#1E1A16"/><rect x="6" y="11" width="1" height="1" fill="#1E1A16"/><rect x="7" y="11" width="1" height="1" fill="#1E1A16"/><rect x="8" y="11" width="1" height="1" fill="#1E1A16"/><rect x="9" y="11" width="1" height="1" fill="#1E1A16"/></svg>
+        <h3>Logo ve kurumsal kimlik</h3>
+        <p>Logo, renk ve yazı sistemi. Kartvizit, menü ve ambalaj baskıya hazır teslim.</p>
+      </article>
+      <article class="kart genis">
+        <span class="no">04</span>
+        <svg viewBox="0 0 9 8" aria-hidden="true"><rect x="1" y="0" width="1" height="1" fill="#1E1A16"/><rect x="2" y="0" width="1" height="1" fill="#1E1A16"/><rect x="6" y="0" width="1" height="1" fill="#1E1A16"/><rect x="7" y="0" width="1" height="1" fill="#1E1A16"/><rect x="0" y="1" width="1" height="1" fill="#1E1A16"/><rect x="1" y="1" width="1" height="1" fill="#EC6624"/><rect x="2" y="1" width="1" height="1" fill="#EC6624"/><rect x="3" y="1" width="1" height="1" fill="#1E1A16"/><rect x="5" y="1" width="1" height="1" fill="#1E1A16"/><rect x="6" y="1" width="1" height="1" fill="#EC6624"/><rect x="7" y="1" width="1" height="1" fill="#EC6624"/><rect x="8" y="1" width="1" height="1" fill="#1E1A16"/><rect x="0" y="2" width="1" height="1" fill="#1E1A16"/><rect x="1" y="2" width="1" height="1" fill="#EC6624"/><rect x="2" y="2" width="1" height="1" fill="#EC6624"/><rect x="3" y="2" width="1" height="1" fill="#EC6624"/><rect x="4" y="2" width="1" height="1" fill="#1E1A16"/><rect x="5" y="2" width="1" height="1" fill="#EC6624"/><rect x="6" y="2" width="1" height="1" fill="#EC6624"/><rect x="7" y="2" width="1" height="1" fill="#EC6624"/><rect x="8" y="2" width="1" height="1" fill="#1E1A16"/><rect x="0" y="3" width="1" height="1" fill="#1E1A16"/><rect x="1" y="3" width="1" height="1" fill="#EC6624"/><rect x="2" y="3" width="1" height="1" fill="#EC6624"/><rect x="3" y="3" width="1" height="1" fill="#EC6624"/><rect x="4" y="3" width="1" height="1" fill="#EC6624"/><rect x="5" y="3" width="1" height="1" fill="#EC6624"/><rect x="6" y="3" width="1" height="1" fill="#EC6624"/><rect x="7" y="3" width="1" height="1" fill="#EC6624"/><rect x="8" y="3" width="1" height="1" fill="#1E1A16"/><rect x="1" y="4" width="1" height="1" fill="#1E1A16"/><rect x="2" y="4" width="1" height="1" fill="#EC6624"/><rect x="3" y="4" width="1" height="1" fill="#EC6624"/><rect x="4" y="4" width="1" height="1" fill="#EC6624"/><rect x="5" y="4" width="1" height="1" fill="#EC6624"/><rect x="6" y="4" width="1" height="1" fill="#EC6624"/><rect x="7" y="4" width="1" height="1" fill="#1E1A16"/><rect x="2" y="5" width="1" height="1" fill="#1E1A16"/><rect x="3" y="5" width="1" height="1" fill="#EC6624"/><rect x="4" y="5" width="1" height="1" fill="#EC6624"/><rect x="5" y="5" width="1" height="1" fill="#EC6624"/><rect x="6" y="5" width="1" height="1" fill="#1E1A16"/><rect x="3" y="6" width="1" height="1" fill="#1E1A16"/><rect x="4" y="6" width="1" height="1" fill="#EC6624"/><rect x="5" y="6" width="1" height="1" fill="#1E1A16"/><rect x="4" y="7" width="1" height="1" fill="#1E1A16"/></svg>
+        <h3>Sosyal medya tasarımı</h3>
+        <p>Instagram gönderi ve hikaye şablonları, kampanya görselleri. Sitenizle aynı dili konuşan bir hesap.</p>
       </article>
     </div>
   </div>
 </section>
 
-<section class="sec work" id="isler" aria-labelledby="h-isler">
-  <div class="sec__in">
-    <div class="sec__head">
-      <div>
-        <p class="kicker mono"><i aria-hidden="true"></i>İşler</p>
-        <h2 id="h-isler">Son çıkanlar</h2>
-      </div>
-      <p class="sec__note">Örnek içerik — kendi projelerinle değiştirilecek.</p>
+
+<section class="bolum isler" id="isler">
+  <div class="wrap">
+    <div class="bas">
+      <div><span class="ust">PROJELER</span><h2>Markalara verdiğimiz yüzler.</h2></div>
+      <p>Emlaktan kahveye, dış ticaretten mühendisliğe. Bir projeye tıklayın, hikayesini okuyun.</p>
     </div>
-
-    <div class="work__grid">
-      <a class="case" href="#iletisim">
-        <div class="case__art" aria-hidden="true"><b>KV</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="case__meta"><p>Kavun — meyve suyu markası, kimlik ve ambalaj serisi</p><span>2025</span></div>
+    <div class="is-grid is-4">
+      <a class="is" href="proje/hisar.html">
+        <span class="is-g">
+          <img class="i1" src="img/isler/hisar/1.webp" alt="Hisar Emlak – Kurumsal kimlik · tabela · sosyal medya" loading="lazy" width="1600" height="675">
+          <img class="i2" src="img/isler/hisar/2.webp" alt="" loading="lazy" width="1600" height="675">
+          <span class="pxl" aria-hidden="true"><i class="k" style="--d:0.27s"></i><i class="s" style="--d:0.18s"></i><i class="s" style="--d:0.23s"></i><i class="s" style="--d:0.10s"></i><i class="s" style="--d:0.25s"></i><i class="t" style="--d:0.01s"></i><i class="s" style="--d:0.12s"></i><i class="t" style="--d:0.03s"></i><i class="s" style="--d:0.02s"></i><i class="t" style="--d:0.03s"></i><i class="t" style="--d:0.18s"></i><i class="t" style="--d:0.27s"></i><i class="t" style="--d:0.16s"></i><i class="s" style="--d:0.27s"></i><i class="s" style="--d:0.16s"></i><i class="t" style="--d:0.08s"></i><i class="t" style="--d:0.15s"></i><i class="t" style="--d:0.09s"></i><i class="t" style="--d:0.03s"></i><i class="t" style="--d:0.18s"></i><i class="k" style="--d:0.03s"></i><i class="s" style="--d:0.16s"></i><i class="t" style="--d:0.06s"></i><i class="t" style="--d:0.12s"></i><i class="k" style="--d:0.13s"></i><i class="s" style="--d:0.10s"></i><i class="t" style="--d:0.22s"></i><i class="t" style="--d:0.02s"></i><i class="k" style="--d:0.15s"></i><i class="k" style="--d:0.20s"></i><i class="k" style="--d:0.17s"></i><i class="s" style="--d:0.03s"></i><i class="s" style="--d:0.05s"></i><i class="k" style="--d:0.04s"></i><i class="s" style="--d:0.12s"></i><i class="s" style="--d:0.21s"></i><i class="t" style="--d:0.22s"></i><i class="k" style="--d:0.10s"></i><i class="k" style="--d:0.17s"></i><i class="t" style="--d:0.22s"></i><i class="s" style="--d:0.24s"></i><i class="k" style="--d:0.13s"></i><i class="s" style="--d:0.02s"></i><i class="k" style="--d:0.18s"></i><i class="s" style="--d:0.08s"></i><i class="s" style="--d:0.25s"></i><i class="k" style="--d:0.01s"></i><i class="s" style="--d:0.10s"></i></span>
+        </span>
+        <span class="is-b"><span class="is-s">Emlak ofisi</span><b>Hisar Emlak</b><span class="is-t">Kurumsal kimlik · tabela · sosyal medya</span><span class="is-a">Kale gibi sağlam bir emlak markası.</span><span class="is-n">Hikayeyi oku →</span></span>
       </a>
-
-      <a class="case" href="#iletisim">
-        <div class="case__art" aria-hidden="true"><b>NK</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="case__meta"><p>Nokta Kahve — altı şube için marka yenileme</p><span>2025</span></div>
+      <a class="is" href="proje/sese.html">
+        <span class="is-g">
+          <img class="i1" src="img/isler/sese/1.webp" alt="SESE Import Export – Kurumsal kimlik · sosyal medya" loading="lazy" width="1600" height="900">
+          <img class="i2" src="img/isler/sese/2.webp" alt="" loading="lazy" width="1600" height="900">
+          <span class="pxl" aria-hidden="true"><i class="k" style="--d:0.27s"></i><i class="s" style="--d:0.18s"></i><i class="s" style="--d:0.23s"></i><i class="s" style="--d:0.10s"></i><i class="s" style="--d:0.25s"></i><i class="t" style="--d:0.01s"></i><i class="s" style="--d:0.12s"></i><i class="t" style="--d:0.03s"></i><i class="s" style="--d:0.02s"></i><i class="t" style="--d:0.03s"></i><i class="t" style="--d:0.18s"></i><i class="t" style="--d:0.27s"></i><i class="t" style="--d:0.16s"></i><i class="s" style="--d:0.27s"></i><i class="s" style="--d:0.16s"></i><i class="t" style="--d:0.08s"></i><i class="t" style="--d:0.15s"></i><i class="t" style="--d:0.09s"></i><i class="t" style="--d:0.03s"></i><i class="t" style="--d:0.18s"></i><i class="k" style="--d:0.03s"></i><i class="s" style="--d:0.16s"></i><i class="t" style="--d:0.06s"></i><i class="t" style="--d:0.12s"></i><i class="k" style="--d:0.13s"></i><i class="s" style="--d:0.10s"></i><i class="t" style="--d:0.22s"></i><i class="t" style="--d:0.02s"></i><i class="k" style="--d:0.15s"></i><i class="k" style="--d:0.20s"></i><i class="k" style="--d:0.17s"></i><i class="s" style="--d:0.03s"></i><i class="s" style="--d:0.05s"></i><i class="k" style="--d:0.04s"></i><i class="s" style="--d:0.12s"></i><i class="s" style="--d:0.21s"></i><i class="t" style="--d:0.22s"></i><i class="k" style="--d:0.10s"></i><i class="k" style="--d:0.17s"></i><i class="t" style="--d:0.22s"></i><i class="s" style="--d:0.24s"></i><i class="k" style="--d:0.13s"></i><i class="s" style="--d:0.02s"></i><i class="k" style="--d:0.18s"></i><i class="s" style="--d:0.08s"></i><i class="s" style="--d:0.25s"></i><i class="k" style="--d:0.01s"></i><i class="s" style="--d:0.10s"></i></span>
+        </span>
+        <span class="is-b"><span class="is-s">Dış ticaret</span><b>SESE Import Export</b><span class="is-t">Kurumsal kimlik · sosyal medya</span><span class="is-a">Okyanusu aşan bir ticaret markası.</span><span class="is-n">Hikayeyi oku →</span></span>
       </a>
-
-      <a class="case" href="#iletisim">
-        <div class="case__art" aria-hidden="true"><b>VD</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="case__meta"><p>Vardiya — saha yazılımı lansmanı ve web sitesi</p><span>2024</span></div>
+      <a class="is" href="proje/mekaniq.html">
+        <span class="is-g">
+          <img class="i1" src="img/isler/mekaniq/1.webp" alt="Mekaniq – Kurumsal kimlik" loading="lazy" width="1600" height="1600">
+          <img class="i2" src="img/isler/mekaniq/2.webp" alt="" loading="lazy" width="1600" height="1600">
+          <span class="pxl" aria-hidden="true"><i class="k" style="--d:0.27s"></i><i class="s" style="--d:0.18s"></i><i class="s" style="--d:0.23s"></i><i class="s" style="--d:0.10s"></i><i class="s" style="--d:0.25s"></i><i class="t" style="--d:0.01s"></i><i class="s" style="--d:0.12s"></i><i class="t" style="--d:0.03s"></i><i class="s" style="--d:0.02s"></i><i class="t" style="--d:0.03s"></i><i class="t" style="--d:0.18s"></i><i class="t" style="--d:0.27s"></i><i class="t" style="--d:0.16s"></i><i class="s" style="--d:0.27s"></i><i class="s" style="--d:0.16s"></i><i class="t" style="--d:0.08s"></i><i class="t" style="--d:0.15s"></i><i class="t" style="--d:0.09s"></i><i class="t" style="--d:0.03s"></i><i class="t" style="--d:0.18s"></i><i class="k" style="--d:0.03s"></i><i class="s" style="--d:0.16s"></i><i class="t" style="--d:0.06s"></i><i class="t" style="--d:0.12s"></i><i class="k" style="--d:0.13s"></i><i class="s" style="--d:0.10s"></i><i class="t" style="--d:0.22s"></i><i class="t" style="--d:0.02s"></i><i class="k" style="--d:0.15s"></i><i class="k" style="--d:0.20s"></i><i class="k" style="--d:0.17s"></i><i class="s" style="--d:0.03s"></i><i class="s" style="--d:0.05s"></i><i class="k" style="--d:0.04s"></i><i class="s" style="--d:0.12s"></i><i class="s" style="--d:0.21s"></i><i class="t" style="--d:0.22s"></i><i class="k" style="--d:0.10s"></i><i class="k" style="--d:0.17s"></i><i class="t" style="--d:0.22s"></i><i class="s" style="--d:0.24s"></i><i class="k" style="--d:0.13s"></i><i class="s" style="--d:0.02s"></i><i class="k" style="--d:0.18s"></i><i class="s" style="--d:0.08s"></i><i class="s" style="--d:0.25s"></i><i class="k" style="--d:0.01s"></i><i class="s" style="--d:0.10s"></i></span>
+        </span>
+        <span class="is-b"><span class="is-s">Mühendislik</span><b>Mekaniq</b><span class="is-t">Kurumsal kimlik</span><span class="is-a">Dişliler kadar net bir kimlik.</span><span class="is-n">Hikayeyi oku →</span></span>
       </a>
-
-      <a class="case" href="#iletisim">
-        <div class="case__art" aria-hidden="true"><b>DK</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="case__meta"><p>Deniz Kültür — festival afiş serisi ve sosyal medya</p><span>2024</span></div>
+      <a class="is" href="proje/v60.html">
+        <span class="is-g">
+          <img class="i1" src="img/isler/v60/1.webp" alt="V60 Coffee – Logo · ambalaj" loading="lazy" width="1600" height="876">
+          <img class="i2" src="img/isler/v60/2.webp" alt="" loading="lazy" width="1600" height="885">
+          <span class="pxl" aria-hidden="true"><i class="k" style="--d:0.27s"></i><i class="s" style="--d:0.18s"></i><i class="s" style="--d:0.23s"></i><i class="s" style="--d:0.10s"></i><i class="s" style="--d:0.25s"></i><i class="t" style="--d:0.01s"></i><i class="s" style="--d:0.12s"></i><i class="t" style="--d:0.03s"></i><i class="s" style="--d:0.02s"></i><i class="t" style="--d:0.03s"></i><i class="t" style="--d:0.18s"></i><i class="t" style="--d:0.27s"></i><i class="t" style="--d:0.16s"></i><i class="s" style="--d:0.27s"></i><i class="s" style="--d:0.16s"></i><i class="t" style="--d:0.08s"></i><i class="t" style="--d:0.15s"></i><i class="t" style="--d:0.09s"></i><i class="t" style="--d:0.03s"></i><i class="t" style="--d:0.18s"></i><i class="k" style="--d:0.03s"></i><i class="s" style="--d:0.16s"></i><i class="t" style="--d:0.06s"></i><i class="t" style="--d:0.12s"></i><i class="k" style="--d:0.13s"></i><i class="s" style="--d:0.10s"></i><i class="t" style="--d:0.22s"></i><i class="t" style="--d:0.02s"></i><i class="k" style="--d:0.15s"></i><i class="k" style="--d:0.20s"></i><i class="k" style="--d:0.17s"></i><i class="s" style="--d:0.03s"></i><i class="s" style="--d:0.05s"></i><i class="k" style="--d:0.04s"></i><i class="s" style="--d:0.12s"></i><i class="s" style="--d:0.21s"></i><i class="t" style="--d:0.22s"></i><i class="k" style="--d:0.10s"></i><i class="k" style="--d:0.17s"></i><i class="t" style="--d:0.22s"></i><i class="s" style="--d:0.24s"></i><i class="k" style="--d:0.13s"></i><i class="s" style="--d:0.02s"></i><i class="k" style="--d:0.18s"></i><i class="s" style="--d:0.08s"></i><i class="s" style="--d:0.25s"></i><i class="k" style="--d:0.01s"></i><i class="s" style="--d:0.10s"></i></span>
+        </span>
+        <span class="is-b"><span class="is-s">Kahve dükkânı</span><b>V60 Coffee</b><span class="is-t">Logo · ambalaj</span><span class="is-a">Bardağın üstündeki imza.</span><span class="is-n">Hikayeyi oku →</span></span>
       </a>
+    </div>
+    <div class="tum"><a class="btn btn-tum" href="projeler.html"><span class="arti">+</span> Tüm projeler</a></div>
+  </div>
+</section>
 
-      <a class="case" href="#iletisim">
-        <div class="case__art" aria-hidden="true"><b>EF</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="case__meta"><p>Efsun — kozmetik lansmanı, çekim ve iş birlikleri</p><span>2024</span></div>
-      </a>
 
-      <a class="case" href="#iletisim">
-        <div class="case__art" aria-hidden="true"><b>RT</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="case__meta"><p>Rota — reklam filmi ve performans kampanyası</p><span>2023</span></div>
+<section class="bolum ornekler" id="ornekler">
+  <div class="wrap">
+    <div class="bas">
+      <div><span class="ust">ÖRNEK SİTELER</span><h2>Sizin sektörünüzde nasıl görünür?</h2></div>
+      <p>Beş farklı işletme için hazırladığımız konsept siteler. Hepsi çalışıyor: açın, gezinin, sepete ekleyin, sipariş mesajının nasıl hazırlandığını görün.</p>
+    </div>
+    <div class="ok-grid">
+      <a class="ok" href="orneksite/pembefirin/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 10 11" aria-hidden="true"><rect x="4" y="0" width="1" height="1" fill="#e8392a"/><rect x="5" y="0" width="1" height="1" fill="#e8392a"/><rect x="4" y="1" width="1" height="1" fill="#1E1A16"/><rect x="5" y="1" width="1" height="1" fill="#1E1A16"/><rect x="2" y="2" width="1" height="1" fill="#1E1A16"/><rect x="3" y="2" width="1" height="1" fill="#1E1A16"/><rect x="4" y="2" width="1" height="1" fill="#1E1A16"/><rect x="5" y="2" width="1" height="1" fill="#1E1A16"/><rect x="6" y="2" width="1" height="1" fill="#1E1A16"/><rect x="7" y="2" width="1" height="1" fill="#1E1A16"/><rect x="1" y="3" width="1" height="1" fill="#1E1A16"/><rect x="2" y="3" width="1" height="1" fill="#FFFFFF"/><rect x="3" y="3" width="1" height="1" fill="#FFFFFF"/><rect x="4" y="3" width="1" height="1" fill="#FFFFFF"/><rect x="5" y="3" width="1" height="1" fill="#FFFFFF"/><rect x="6" y="3" width="1" height="1" fill="#FFFFFF"/><rect x="7" y="3" width="1" height="1" fill="#FFFFFF"/><rect x="8" y="3" width="1" height="1" fill="#1E1A16"/><rect x="1" y="4" width="1" height="1" fill="#1E1A16"/><rect x="2" y="4" width="1" height="1" fill="#f59ab5"/><rect x="3" y="4" width="1" height="1" fill="#f59ab5"/><rect x="4" y="4" width="1" height="1" fill="#f59ab5"/><rect x="5" y="4" width="1" height="1" fill="#f59ab5"/><rect x="6" y="4" width="1" height="1" fill="#f59ab5"/><rect x="7" y="4" width="1" height="1" fill="#f59ab5"/><rect x="8" y="4" width="1" height="1" fill="#1E1A16"/><rect x="1" y="5" width="1" height="1" fill="#1E1A16"/><rect x="2" y="5" width="1" height="1" fill="#FFFFFF"/><rect x="3" y="5" width="1" height="1" fill="#FFFFFF"/><rect x="4" y="5" width="1" height="1" fill="#FFFFFF"/><rect x="5" y="5" width="1" height="1" fill="#FFFFFF"/><rect x="6" y="5" width="1" height="1" fill="#FFFFFF"/><rect x="7" y="5" width="1" height="1" fill="#FFFFFF"/><rect x="8" y="5" width="1" height="1" fill="#1E1A16"/><rect x="0" y="6" width="1" height="1" fill="#1E1A16"/><rect x="1" y="6" width="1" height="1" fill="#1E1A16"/><rect x="2" y="6" width="1" height="1" fill="#1E1A16"/><rect x="3" y="6" width="1" height="1" fill="#1E1A16"/><rect x="4" y="6" width="1" height="1" fill="#1E1A16"/><rect x="5" y="6" width="1" height="1" fill="#1E1A16"/><rect x="6" y="6" width="1" height="1" fill="#1E1A16"/><rect x="7" y="6" width="1" height="1" fill="#1E1A16"/><rect x="8" y="6" width="1" height="1" fill="#1E1A16"/><rect x="9" y="6" width="1" height="1" fill="#1E1A16"/><rect x="0" y="7" width="1" height="1" fill="#1E1A16"/><rect x="1" y="7" width="1" height="1" fill="#f59ab5"/><rect x="2" y="7" width="1" height="1" fill="#f59ab5"/><rect x="3" y="7" width="1" height="1" fill="#f59ab5"/><rect x="4" y="7" width="1" height="1" fill="#f59ab5"/><rect x="5" y="7" width="1" height="1" fill="#f59ab5"/><rect x="6" y="7" width="1" height="1" fill="#f59ab5"/><rect x="7" y="7" width="1" height="1" fill="#f59ab5"/><rect x="8" y="7" width="1" height="1" fill="#f59ab5"/><rect x="9" y="7" width="1" height="1" fill="#1E1A16"/><rect x="0" y="8" width="1" height="1" fill="#1E1A16"/><rect x="1" y="8" width="1" height="1" fill="#FFFFFF"/><rect x="2" y="8" width="1" height="1" fill="#FFFFFF"/><rect x="3" y="8" width="1" height="1" fill="#FFFFFF"/><rect x="4" y="8" width="1" height="1" fill="#FFFFFF"/><rect x="5" y="8" width="1" height="1" fill="#FFFFFF"/><rect x="6" y="8" width="1" height="1" fill="#FFFFFF"/><rect x="7" y="8" width="1" height="1" fill="#FFFFFF"/><rect x="8" y="8" width="1" height="1" fill="#FFFFFF"/><rect x="9" y="8" width="1" height="1" fill="#1E1A16"/><rect x="0" y="9" width="1" height="1" fill="#1E1A16"/><rect x="1" y="9" width="1" height="1" fill="#f59ab5"/><rect x="2" y="9" width="1" height="1" fill="#f59ab5"/><rect x="3" y="9" width="1" height="1" fill="#f59ab5"/><rect x="4" y="9" width="1" height="1" fill="#f59ab5"/><rect x="5" y="9" width="1" height="1" fill="#f59ab5"/><rect x="6" y="9" width="1" height="1" fill="#f59ab5"/><rect x="7" y="9" width="1" height="1" fill="#f59ab5"/><rect x="8" y="9" width="1" height="1" fill="#f59ab5"/><rect x="9" y="9" width="1" height="1" fill="#1E1A16"/><rect x="0" y="10" width="1" height="1" fill="#1E1A16"/><rect x="1" y="10" width="1" height="1" fill="#1E1A16"/><rect x="2" y="10" width="1" height="1" fill="#1E1A16"/><rect x="3" y="10" width="1" height="1" fill="#1E1A16"/><rect x="4" y="10" width="1" height="1" fill="#1E1A16"/><rect x="5" y="10" width="1" height="1" fill="#1E1A16"/><rect x="6" y="10" width="1" height="1" fill="#1E1A16"/><rect x="7" y="10" width="1" height="1" fill="#1E1A16"/><rect x="8" y="10" width="1" height="1" fill="#1E1A16"/><rect x="9" y="10" width="1" height="1" fill="#1E1A16"/></svg>
+        <span class="ok-s">Pastane</span><b>Pembe Fırın</b><span class="ok-a">Aynı gün teslim sayacı, kişi sayısına göre fiyat, özel pasta tasarlayıcı.</span>
+        <span class="ok-u"><span>pikselmikser.com/orneksite/pembefirin</span> ↗</span>
       </a>
+      <a class="ok" href="orneksite/korburger/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 11 10" aria-hidden="true"><rect x="3" y="0" width="1" height="1" fill="#1E1A16"/><rect x="4" y="0" width="1" height="1" fill="#1E1A16"/><rect x="5" y="0" width="1" height="1" fill="#1E1A16"/><rect x="6" y="0" width="1" height="1" fill="#1E1A16"/><rect x="7" y="0" width="1" height="1" fill="#1E1A16"/><rect x="2" y="1" width="1" height="1" fill="#1E1A16"/><rect x="3" y="1" width="1" height="1" fill="#F9B410"/><rect x="4" y="1" width="1" height="1" fill="#F9B410"/><rect x="5" y="1" width="1" height="1" fill="#F9B410"/><rect x="6" y="1" width="1" height="1" fill="#F9B410"/><rect x="7" y="1" width="1" height="1" fill="#F9B410"/><rect x="8" y="1" width="1" height="1" fill="#1E1A16"/><rect x="1" y="2" width="1" height="1" fill="#1E1A16"/><rect x="2" y="2" width="1" height="1" fill="#F9B410"/><rect x="3" y="2" width="1" height="1" fill="#F9B410"/><rect x="4" y="2" width="1" height="1" fill="#FFF6E3"/><rect x="5" y="2" width="1" height="1" fill="#F9B410"/><rect x="6" y="2" width="1" height="1" fill="#F9B410"/><rect x="7" y="2" width="1" height="1" fill="#FFF6E3"/><rect x="8" y="2" width="1" height="1" fill="#F9B410"/><rect x="9" y="2" width="1" height="1" fill="#1E1A16"/><rect x="1" y="3" width="1" height="1" fill="#1E1A16"/><rect x="2" y="3" width="1" height="1" fill="#F9B410"/><rect x="3" y="3" width="1" height="1" fill="#F9B410"/><rect x="4" y="3" width="1" height="1" fill="#F9B410"/><rect x="5" y="3" width="1" height="1" fill="#F9B410"/><rect x="6" y="3" width="1" height="1" fill="#F9B410"/><rect x="7" y="3" width="1" height="1" fill="#F9B410"/><rect x="8" y="3" width="1" height="1" fill="#F9B410"/><rect x="9" y="3" width="1" height="1" fill="#1E1A16"/><rect x="0" y="4" width="1" height="1" fill="#1E1A16"/><rect x="1" y="4" width="1" height="1" fill="#1E1A16"/><rect x="2" y="4" width="1" height="1" fill="#1E1A16"/><rect x="3" y="4" width="1" height="1" fill="#1E1A16"/><rect x="4" y="4" width="1" height="1" fill="#1E1A16"/><rect x="5" y="4" width="1" height="1" fill="#1E1A16"/><rect x="6" y="4" width="1" height="1" fill="#1E1A16"/><rect x="7" y="4" width="1" height="1" fill="#1E1A16"/><rect x="8" y="4" width="1" height="1" fill="#1E1A16"/><rect x="9" y="4" width="1" height="1" fill="#1E1A16"/><rect x="10" y="4" width="1" height="1" fill="#1E1A16"/><rect x="0" y="5" width="1" height="1" fill="#1E1A16"/><rect x="1" y="5" width="1" height="1" fill="#38d26b"/><rect x="2" y="5" width="1" height="1" fill="#38d26b"/><rect x="3" y="5" width="1" height="1" fill="#38d26b"/><rect x="4" y="5" width="1" height="1" fill="#38d26b"/><rect x="5" y="5" width="1" height="1" fill="#38d26b"/><rect x="6" y="5" width="1" height="1" fill="#38d26b"/><rect x="7" y="5" width="1" height="1" fill="#38d26b"/><rect x="8" y="5" width="1" height="1" fill="#38d26b"/><rect x="9" y="5" width="1" height="1" fill="#38d26b"/><rect x="10" y="5" width="1" height="1" fill="#1E1A16"/><rect x="0" y="6" width="1" height="1" fill="#1E1A16"/><rect x="1" y="6" width="1" height="1" fill="#8a5a2b"/><rect x="2" y="6" width="1" height="1" fill="#8a5a2b"/><rect x="3" y="6" width="1" height="1" fill="#8a5a2b"/><rect x="4" y="6" width="1" height="1" fill="#8a5a2b"/><rect x="5" y="6" width="1" height="1" fill="#8a5a2b"/><rect x="6" y="6" width="1" height="1" fill="#8a5a2b"/><rect x="7" y="6" width="1" height="1" fill="#8a5a2b"/><rect x="8" y="6" width="1" height="1" fill="#8a5a2b"/><rect x="9" y="6" width="1" height="1" fill="#8a5a2b"/><rect x="10" y="6" width="1" height="1" fill="#1E1A16"/><rect x="0" y="7" width="1" height="1" fill="#1E1A16"/><rect x="1" y="7" width="1" height="1" fill="#e8392a"/><rect x="2" y="7" width="1" height="1" fill="#e8392a"/><rect x="3" y="7" width="1" height="1" fill="#e8392a"/><rect x="4" y="7" width="1" height="1" fill="#e8392a"/><rect x="5" y="7" width="1" height="1" fill="#e8392a"/><rect x="6" y="7" width="1" height="1" fill="#e8392a"/><rect x="7" y="7" width="1" height="1" fill="#e8392a"/><rect x="8" y="7" width="1" height="1" fill="#e8392a"/><rect x="9" y="7" width="1" height="1" fill="#e8392a"/><rect x="10" y="7" width="1" height="1" fill="#1E1A16"/><rect x="0" y="8" width="1" height="1" fill="#1E1A16"/><rect x="1" y="8" width="1" height="1" fill="#F9B410"/><rect x="2" y="8" width="1" height="1" fill="#F9B410"/><rect x="3" y="8" width="1" height="1" fill="#F9B410"/><rect x="4" y="8" width="1" height="1" fill="#F9B410"/><rect x="5" y="8" width="1" height="1" fill="#F9B410"/><rect x="6" y="8" width="1" height="1" fill="#F9B410"/><rect x="7" y="8" width="1" height="1" fill="#F9B410"/><rect x="8" y="8" width="1" height="1" fill="#F9B410"/><rect x="9" y="8" width="1" height="1" fill="#F9B410"/><rect x="10" y="8" width="1" height="1" fill="#1E1A16"/><rect x="1" y="9" width="1" height="1" fill="#1E1A16"/><rect x="2" y="9" width="1" height="1" fill="#1E1A16"/><rect x="3" y="9" width="1" height="1" fill="#1E1A16"/><rect x="4" y="9" width="1" height="1" fill="#1E1A16"/><rect x="5" y="9" width="1" height="1" fill="#1E1A16"/><rect x="6" y="9" width="1" height="1" fill="#1E1A16"/><rect x="7" y="9" width="1" height="1" fill="#1E1A16"/><rect x="8" y="9" width="1" height="1" fill="#1E1A16"/><rect x="9" y="9" width="1" height="1" fill="#1E1A16"/></svg>
+        <span class="ok-s">Fast food</span><b>Kor Burger</b><span class="ok-a">Kampanya şeridi, "menü yap" seçeneği, bölgeye göre minimum sepet.</span>
+        <span class="ok-u"><span>pikselmikser.com/orneksite/korburger</span> ↗</span>
+      </a>
+      <a class="ok" href="orneksite/kuytukahve/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 10 11" aria-hidden="true"><rect x="2" y="0" width="1" height="1" fill="#cbbfae"/><rect x="5" y="0" width="1" height="1" fill="#cbbfae"/><rect x="3" y="1" width="1" height="1" fill="#cbbfae"/><rect x="6" y="1" width="1" height="1" fill="#cbbfae"/><rect x="2" y="2" width="1" height="1" fill="#cbbfae"/><rect x="5" y="2" width="1" height="1" fill="#cbbfae"/><rect x="0" y="3" width="1" height="1" fill="#1E1A16"/><rect x="1" y="3" width="1" height="1" fill="#1E1A16"/><rect x="2" y="3" width="1" height="1" fill="#1E1A16"/><rect x="3" y="3" width="1" height="1" fill="#1E1A16"/><rect x="4" y="3" width="1" height="1" fill="#1E1A16"/><rect x="5" y="3" width="1" height="1" fill="#1E1A16"/><rect x="6" y="3" width="1" height="1" fill="#1E1A16"/><rect x="7" y="3" width="1" height="1" fill="#1E1A16"/><rect x="0" y="4" width="1" height="1" fill="#1E1A16"/><rect x="1" y="4" width="1" height="1" fill="#FFFFFF"/><rect x="2" y="4" width="1" height="1" fill="#FFFFFF"/><rect x="3" y="4" width="1" height="1" fill="#FFFFFF"/><rect x="4" y="4" width="1" height="1" fill="#FFFFFF"/><rect x="5" y="4" width="1" height="1" fill="#FFFFFF"/><rect x="6" y="4" width="1" height="1" fill="#FFFFFF"/><rect x="7" y="4" width="1" height="1" fill="#1E1A16"/><rect x="8" y="4" width="1" height="1" fill="#1E1A16"/><rect x="9" y="4" width="1" height="1" fill="#1E1A16"/><rect x="0" y="5" width="1" height="1" fill="#1E1A16"/><rect x="1" y="5" width="1" height="1" fill="#FFFFFF"/><rect x="2" y="5" width="1" height="1" fill="#8a5a2b"/><rect x="3" y="5" width="1" height="1" fill="#8a5a2b"/><rect x="4" y="5" width="1" height="1" fill="#8a5a2b"/><rect x="5" y="5" width="1" height="1" fill="#8a5a2b"/><rect x="6" y="5" width="1" height="1" fill="#FFFFFF"/><rect x="7" y="5" width="1" height="1" fill="#1E1A16"/><rect x="9" y="5" width="1" height="1" fill="#1E1A16"/><rect x="0" y="6" width="1" height="1" fill="#1E1A16"/><rect x="1" y="6" width="1" height="1" fill="#FFFFFF"/><rect x="2" y="6" width="1" height="1" fill="#8a5a2b"/><rect x="3" y="6" width="1" height="1" fill="#8a5a2b"/><rect x="4" y="6" width="1" height="1" fill="#8a5a2b"/><rect x="5" y="6" width="1" height="1" fill="#8a5a2b"/><rect x="6" y="6" width="1" height="1" fill="#FFFFFF"/><rect x="7" y="6" width="1" height="1" fill="#1E1A16"/><rect x="9" y="6" width="1" height="1" fill="#1E1A16"/><rect x="0" y="7" width="1" height="1" fill="#1E1A16"/><rect x="1" y="7" width="1" height="1" fill="#FFFFFF"/><rect x="2" y="7" width="1" height="1" fill="#FFFFFF"/><rect x="3" y="7" width="1" height="1" fill="#FFFFFF"/><rect x="4" y="7" width="1" height="1" fill="#FFFFFF"/><rect x="5" y="7" width="1" height="1" fill="#FFFFFF"/><rect x="6" y="7" width="1" height="1" fill="#FFFFFF"/><rect x="7" y="7" width="1" height="1" fill="#1E1A16"/><rect x="8" y="7" width="1" height="1" fill="#1E1A16"/><rect x="9" y="7" width="1" height="1" fill="#1E1A16"/><rect x="1" y="8" width="1" height="1" fill="#1E1A16"/><rect x="2" y="8" width="1" height="1" fill="#FFFFFF"/><rect x="3" y="8" width="1" height="1" fill="#FFFFFF"/><rect x="4" y="8" width="1" height="1" fill="#FFFFFF"/><rect x="5" y="8" width="1" height="1" fill="#FFFFFF"/><rect x="6" y="8" width="1" height="1" fill="#1E1A16"/><rect x="2" y="9" width="1" height="1" fill="#1E1A16"/><rect x="3" y="9" width="1" height="1" fill="#1E1A16"/><rect x="4" y="9" width="1" height="1" fill="#1E1A16"/><rect x="5" y="9" width="1" height="1" fill="#1E1A16"/><rect x="0" y="10" width="1" height="1" fill="#1E1A16"/><rect x="1" y="10" width="1" height="1" fill="#1E1A16"/><rect x="2" y="10" width="1" height="1" fill="#1E1A16"/><rect x="3" y="10" width="1" height="1" fill="#1E1A16"/><rect x="4" y="10" width="1" height="1" fill="#1E1A16"/><rect x="5" y="10" width="1" height="1" fill="#1E1A16"/><rect x="6" y="10" width="1" height="1" fill="#1E1A16"/><rect x="7" y="10" width="1" height="1" fill="#1E1A16"/><rect x="8" y="10" width="1" height="1" fill="#1E1A16"/></svg>
+        <span class="ok-s">Kafe</span><b>Kuytu Kahve</b><span class="ok-a">"Şu an açık mı?" rozeti, sekmeli menü, çekirdek satışı ve rezervasyon.</span>
+        <span class="ok-u"><span>pikselmikser.com/orneksite/kuytukahve</span> ↗</span>
+      </a>
+      <a class="ok" href="orneksite/atolyelal/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 10 10" aria-hidden="true"><rect x="4" y="0" width="1" height="1" fill="#1E1A16"/><rect x="5" y="0" width="1" height="1" fill="#1E1A16"/><rect x="3" y="1" width="1" height="1" fill="#1E1A16"/><rect x="6" y="1" width="1" height="1" fill="#1E1A16"/><rect x="6" y="2" width="1" height="1" fill="#1E1A16"/><rect x="5" y="3" width="1" height="1" fill="#1E1A16"/><rect x="4" y="4" width="1" height="1" fill="#1E1A16"/><rect x="3" y="5" width="1" height="1" fill="#1E1A16"/><rect x="4" y="5" width="1" height="1" fill="#1E1A16"/><rect x="5" y="5" width="1" height="1" fill="#1E1A16"/><rect x="2" y="6" width="1" height="1" fill="#1E1A16"/><rect x="3" y="6" width="1" height="1" fill="#EC6624"/><rect x="4" y="6" width="1" height="1" fill="#EC6624"/><rect x="5" y="6" width="1" height="1" fill="#EC6624"/><rect x="6" y="6" width="1" height="1" fill="#1E1A16"/><rect x="1" y="7" width="1" height="1" fill="#1E1A16"/><rect x="2" y="7" width="1" height="1" fill="#EC6624"/><rect x="3" y="7" width="1" height="1" fill="#EC6624"/><rect x="4" y="7" width="1" height="1" fill="#EC6624"/><rect x="5" y="7" width="1" height="1" fill="#EC6624"/><rect x="6" y="7" width="1" height="1" fill="#EC6624"/><rect x="7" y="7" width="1" height="1" fill="#1E1A16"/><rect x="0" y="8" width="1" height="1" fill="#1E1A16"/><rect x="1" y="8" width="1" height="1" fill="#EC6624"/><rect x="2" y="8" width="1" height="1" fill="#EC6624"/><rect x="3" y="8" width="1" height="1" fill="#EC6624"/><rect x="4" y="8" width="1" height="1" fill="#EC6624"/><rect x="5" y="8" width="1" height="1" fill="#EC6624"/><rect x="6" y="8" width="1" height="1" fill="#EC6624"/><rect x="7" y="8" width="1" height="1" fill="#EC6624"/><rect x="8" y="8" width="1" height="1" fill="#1E1A16"/><rect x="0" y="9" width="1" height="1" fill="#1E1A16"/><rect x="1" y="9" width="1" height="1" fill="#1E1A16"/><rect x="2" y="9" width="1" height="1" fill="#1E1A16"/><rect x="3" y="9" width="1" height="1" fill="#1E1A16"/><rect x="4" y="9" width="1" height="1" fill="#1E1A16"/><rect x="5" y="9" width="1" height="1" fill="#1E1A16"/><rect x="6" y="9" width="1" height="1" fill="#1E1A16"/><rect x="7" y="9" width="1" height="1" fill="#1E1A16"/><rect x="8" y="9" width="1" height="1" fill="#1E1A16"/></svg>
+        <span class="ok-s">Butik</span><b>Atölye Lal</b><span class="ok-a">Renk ve beden seçimi, favoriler, WhatsApp'tan stok sorma.</span>
+        <span class="ok-u"><span>pikselmikser.com/orneksite/atolyelal</span> ↗</span>
+      </a>
+      <a class="ok" href="orneksite/kadrajstudyo/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 12 10" aria-hidden="true"><rect x="5" y="0" width="1" height="1" fill="#1E1A16"/><rect x="6" y="0" width="1" height="1" fill="#1E1A16"/><rect x="7" y="0" width="1" height="1" fill="#1E1A16"/><rect x="4" y="1" width="1" height="1" fill="#1E1A16"/><rect x="5" y="1" width="1" height="1" fill="#F9B410"/><rect x="6" y="1" width="1" height="1" fill="#F9B410"/><rect x="7" y="1" width="1" height="1" fill="#F9B410"/><rect x="8" y="1" width="1" height="1" fill="#1E1A16"/><rect x="0" y="2" width="1" height="1" fill="#1E1A16"/><rect x="1" y="2" width="1" height="1" fill="#1E1A16"/><rect x="2" y="2" width="1" height="1" fill="#1E1A16"/><rect x="3" y="2" width="1" height="1" fill="#1E1A16"/><rect x="4" y="2" width="1" height="1" fill="#1E1A16"/><rect x="5" y="2" width="1" height="1" fill="#1E1A16"/><rect x="6" y="2" width="1" height="1" fill="#1E1A16"/><rect x="7" y="2" width="1" height="1" fill="#1E1A16"/><rect x="8" y="2" width="1" height="1" fill="#1E1A16"/><rect x="9" y="2" width="1" height="1" fill="#1E1A16"/><rect x="10" y="2" width="1" height="1" fill="#1E1A16"/><rect x="11" y="2" width="1" height="1" fill="#1E1A16"/><rect x="0" y="3" width="1" height="1" fill="#1E1A16"/><rect x="1" y="3" width="1" height="1" fill="#cfc6b8"/><rect x="2" y="3" width="1" height="1" fill="#cfc6b8"/><rect x="3" y="3" width="1" height="1" fill="#cfc6b8"/><rect x="4" y="3" width="1" height="1" fill="#cfc6b8"/><rect x="5" y="3" width="1" height="1" fill="#1E1A16"/><rect x="6" y="3" width="1" height="1" fill="#1E1A16"/><rect x="7" y="3" width="1" height="1" fill="#cfc6b8"/><rect x="8" y="3" width="1" height="1" fill="#cfc6b8"/><rect x="9" y="3" width="1" height="1" fill="#cfc6b8"/><rect x="10" y="3" width="1" height="1" fill="#cfc6b8"/><rect x="11" y="3" width="1" height="1" fill="#1E1A16"/><rect x="0" y="4" width="1" height="1" fill="#1E1A16"/><rect x="1" y="4" width="1" height="1" fill="#cfc6b8"/><rect x="2" y="4" width="1" height="1" fill="#cfc6b8"/><rect x="3" y="4" width="1" height="1" fill="#cfc6b8"/><rect x="4" y="4" width="1" height="1" fill="#1E1A16"/><rect x="5" y="4" width="1" height="1" fill="#4a83f0"/><rect x="6" y="4" width="1" height="1" fill="#4a83f0"/><rect x="7" y="4" width="1" height="1" fill="#1E1A16"/><rect x="8" y="4" width="1" height="1" fill="#cfc6b8"/><rect x="9" y="4" width="1" height="1" fill="#cfc6b8"/><rect x="10" y="4" width="1" height="1" fill="#e8392a"/><rect x="11" y="4" width="1" height="1" fill="#1E1A16"/><rect x="0" y="5" width="1" height="1" fill="#1E1A16"/><rect x="1" y="5" width="1" height="1" fill="#cfc6b8"/><rect x="2" y="5" width="1" height="1" fill="#cfc6b8"/><rect x="3" y="5" width="1" height="1" fill="#1E1A16"/><rect x="4" y="5" width="1" height="1" fill="#4a83f0"/><rect x="5" y="5" width="1" height="1" fill="#cfc6b8"/><rect x="6" y="5" width="1" height="1" fill="#cfc6b8"/><rect x="7" y="5" width="1" height="1" fill="#4a83f0"/><rect x="8" y="5" width="1" height="1" fill="#1E1A16"/><rect x="9" y="5" width="1" height="1" fill="#cfc6b8"/><rect x="10" y="5" width="1" height="1" fill="#cfc6b8"/><rect x="11" y="5" width="1" height="1" fill="#1E1A16"/><rect x="0" y="6" width="1" height="1" fill="#1E1A16"/><rect x="1" y="6" width="1" height="1" fill="#cfc6b8"/><rect x="2" y="6" width="1" height="1" fill="#cfc6b8"/><rect x="3" y="6" width="1" height="1" fill="#1E1A16"/><rect x="4" y="6" width="1" height="1" fill="#4a83f0"/><rect x="5" y="6" width="1" height="1" fill="#cfc6b8"/><rect x="6" y="6" width="1" height="1" fill="#cfc6b8"/><rect x="7" y="6" width="1" height="1" fill="#4a83f0"/><rect x="8" y="6" width="1" height="1" fill="#1E1A16"/><rect x="9" y="6" width="1" height="1" fill="#cfc6b8"/><rect x="10" y="6" width="1" height="1" fill="#cfc6b8"/><rect x="11" y="6" width="1" height="1" fill="#1E1A16"/><rect x="0" y="7" width="1" height="1" fill="#1E1A16"/><rect x="1" y="7" width="1" height="1" fill="#cfc6b8"/><rect x="2" y="7" width="1" height="1" fill="#cfc6b8"/><rect x="3" y="7" width="1" height="1" fill="#cfc6b8"/><rect x="4" y="7" width="1" height="1" fill="#1E1A16"/><rect x="5" y="7" width="1" height="1" fill="#4a83f0"/><rect x="6" y="7" width="1" height="1" fill="#4a83f0"/><rect x="7" y="7" width="1" height="1" fill="#1E1A16"/><rect x="8" y="7" width="1" height="1" fill="#cfc6b8"/><rect x="9" y="7" width="1" height="1" fill="#cfc6b8"/><rect x="10" y="7" width="1" height="1" fill="#cfc6b8"/><rect x="11" y="7" width="1" height="1" fill="#1E1A16"/><rect x="0" y="8" width="1" height="1" fill="#1E1A16"/><rect x="1" y="8" width="1" height="1" fill="#cfc6b8"/><rect x="2" y="8" width="1" height="1" fill="#cfc6b8"/><rect x="3" y="8" width="1" height="1" fill="#cfc6b8"/><rect x="4" y="8" width="1" height="1" fill="#cfc6b8"/><rect x="5" y="8" width="1" height="1" fill="#1E1A16"/><rect x="6" y="8" width="1" height="1" fill="#1E1A16"/><rect x="7" y="8" width="1" height="1" fill="#cfc6b8"/><rect x="8" y="8" width="1" height="1" fill="#cfc6b8"/><rect x="9" y="8" width="1" height="1" fill="#cfc6b8"/><rect x="10" y="8" width="1" height="1" fill="#cfc6b8"/><rect x="11" y="8" width="1" height="1" fill="#1E1A16"/><rect x="0" y="9" width="1" height="1" fill="#1E1A16"/><rect x="1" y="9" width="1" height="1" fill="#1E1A16"/><rect x="2" y="9" width="1" height="1" fill="#1E1A16"/><rect x="3" y="9" width="1" height="1" fill="#1E1A16"/><rect x="4" y="9" width="1" height="1" fill="#1E1A16"/><rect x="5" y="9" width="1" height="1" fill="#1E1A16"/><rect x="6" y="9" width="1" height="1" fill="#1E1A16"/><rect x="7" y="9" width="1" height="1" fill="#1E1A16"/><rect x="8" y="9" width="1" height="1" fill="#1E1A16"/><rect x="9" y="9" width="1" height="1" fill="#1E1A16"/><rect x="10" y="9" width="1" height="1" fill="#1E1A16"/><rect x="11" y="9" width="1" height="1" fill="#1E1A16"/></svg>
+        <span class="ok-s">Fotoğraf stüdyosu</span><b>Kadraj Stüdyo</b><span class="ok-a">Hizmetler, filtreli portfolyo, paketler ve teklif formu.</span>
+        <span class="ok-u"><span>pikselmikser.com/orneksite/kadrajstudyo</span> ↗</span>
+      </a>
+    </div>
+    <p class="dipnot">Konsept tasarımlardır; işletme adları ve bilgileri temsilidir. Sizin siteniz kendi ürünleriniz ve fotoğraflarınızla hazırlanır.</p>
+  </div>
+</section>
+
+<section class="kampanya" id="kampanya">
+  <div class="wrap kp">
+    <div class="kp-sol">
+      <span class="tag"><i></i>YIL SONU KAMPANYASI</span>
+      <h2>Yeni yıla kendi sitenizle girin.</h2>
+      <p class="lead">31 Aralık'a kadar anlaşan işletmelere web sitesiyle birlikte üç hediye. Aralık'ta yalnızca 3 işletmeyle çalışıyoruz.</p>
+      <div class="kp-teklif">Web sitesi + 3 hediye</div>
+      <ul class="hediye">
+        <li><em>HEDİYE</em>QR menü ve masa kartı tasarımı</li>
+        <li><em>HEDİYE</em>6 adet Instagram öne çıkan kapağı</li>
+        <li><em>HEDİYE</em>Google İşletme profili düzenlemesi</li>
+      </ul>
+      <a class="btn btn-ana" href="mailto:pikselmikser@gmail.com?subject=Web%20sitesi%20hakk%C4%B1nda">İletişime geç <span style="color:var(--sari)">→</span></a>
+      <p class="kp-not">Fiyat, işletmenizin ihtiyacına göre teklifle belirlenir. Önce size özel örneği görün, sonra karar verin. Alan adı ve barındırma ücretleri ayrıca ödenir. Kampanya 31.12.2026 saat 23.59'a kadar yapılan anlaşmalar için geçerlidir.</p>
+    </div>
+    <div class="kp-sag">
+      <div class="sayac" aria-label="Kampanyanın bitmesine kalan süre"><span class="sy-b">KAMPANYANIN BİTMESİNE</span><div id="sayac"><b>--</b><i>gün</i><b>--</b><i>saat</i><b>--</b><i>dk</i></div></div>
+      <div class="adim"><b>Nasıl ilerliyoruz?</b>
+        <ol><li><span>1</span>Tanışma ve ihtiyaç listesi</li><li><span>2</span>İşletmenize özel ilk tasarım (5 iş günü)</li><li><span>3</span>2 tur düzeltme</li><li><span>4</span>Alan adınızda yayına alma</li></ol>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="sec faq" id="sss" aria-labelledby="h-sss">
-  <div class="sec__in">
-    <div class="sec__head">
-      <div>
-        <p class="kicker mono"><i aria-hidden="true"></i>Sık sorulanlar</p>
-        <h2 id="h-sss">Merak edilenler</h2>
-      </div>
+<section class="bolum iletisim" id="iletisim">
+  <div class="wrap ilt">
+    <div>
+      <span class="ust">İLETİŞİM</span>
+      <h2>İşletmenizi anlatın, örneğini biz hazırlayalım.</h2>
+      <p class="lead">İşletmenizin adını, sektörünü ve varsa Instagram hesabınızı yazmanız yeterli. Genellikle aynı gün dönüş yapıyoruz.</p>
     </div>
-
-    <div class="faq__list">
-      <details>
-        <summary>Kurumsal kimlik çalışması ne kadar sürüyor?</summary>
-        <p>Logo, renk, tipografi ve marka kılavuzunu kapsayan bir kimlik çalışması genelde 4–6 hafta sürüyor. Kapsam genişse veya ambalaj gibi uygulamalar ekleniyorsa süre 8 haftaya çıkabiliyor. İlk sunumu ikinci haftada yapıyoruz.</p>
-      </details>
-      <details>
-        <summary>Sadece tek bir hizmet alabilir miyim?</summary>
-        <p>Tabii. Sadece logo, sadece reklam yönetimi ya da sadece çekim için de çalışıyoruz. Hepsini birden almak zorunlu değil; sadece aynı ekipten aldığında işler birbirini tekrar etmiyor.</p>
-      </details>
-      <details>
-        <summary>Bütçe aralığı nasıl belirleniyor?</summary>
-        <p>İşin kapsamına göre değişiyor. Görüşmeden sonra kalem kalem ayrılmış bir teklif gönderiyoruz; hangi işin ne kadar tuttuğunu görüyorsun. Sürpriz ek kalem çıkarmıyoruz.</p>
-      </details>
-      <details>
-        <summary>İstanbul dışındaki markalarla çalışıyor musunuz?</summary>
-        <p>Evet. Türkiye'nin her yerinden ve yurt dışından markalarla uzaktan çalışıyoruz. Sadece prodüksiyon işlerinde çekim için aynı şehirde buluşmamız gerekiyor.</p>
-      </details>
-      <details>
-        <summary>Projenin sonunda dosyaların tamamı bizde mi kalıyor?</summary>
-        <p>Evet. Tüm kaynak dosyalar, yazı tipi lisans bilgileri ve marka kılavuzu teslimde sana geçiyor. İleride başka biriyle çalışmak istersen elin kolun bağlı kalmıyor.</p>
-      </details>
+    <div class="ilt-k">
+      <a class="ilt-a" href="mailto:pikselmikser@gmail.com?subject=Web%20sitesi%20hakk%C4%B1nda"><span>E-POSTA</span><b>pikselmikser@gmail.com</b></a>
+      <a class="ilt-a" href="https://instagram.com/pikselmikser" target="_blank" rel="noopener"><span>INSTAGRAM</span><b>@pikselmikser</b></a>
+      <div class="ilt-a ilt-d"><span>KONUM</span><b>İstanbul · uzaktan da çalışıyoruz</b></div>
     </div>
   </div>
 </section>
 
-<section class="sec contact" id="iletisim" aria-labelledby="h-iletisim">
-  <div class="sec__in contact__grid">
-    <div class="contact__aside">
-      <p class="kicker mono"><i aria-hidden="true"></i>İletişim</p>
-      <h2 id="h-iletisim">Anlat<br>bakalım.</h2>
-      <p>Formu doldur, iki iş günü içinde dönelim. Uyarsak 45 dakikalık bir tanışma görüşmesi ayarlıyoruz.</p>
-      <div class="contact__lines">
-        <a href="mailto:merhaba@pikselmikser.com">merhaba@pikselmikser.com</a><br>
-        <a href="tel:+902120000000">+90 212 000 00 00</a><br>
-        İstanbul
-      </div>
-    </div>
-
-    <form class="form" id="brief" novalidate>
-      <div class="f-row">
-        <div class="f">
-          <label for="ad">Ad Soyad</label>
-          <input id="ad" name="ad" type="text" autocomplete="name" required>
-        </div>
-        <div class="f">
-          <label for="mail">E-posta</label>
-          <input id="mail" name="mail" type="email" autocomplete="email" required>
-        </div>
-      </div>
-
-      <div class="f-row">
-        <div class="f">
-          <label for="marka">Marka / şirket</label>
-          <input id="marka" name="marka" type="text" autocomplete="organization">
-        </div>
-        <div class="f">
-          <label for="butce">Bütçe aralığı</label>
-          <select id="butce" name="butce">
-            <option>Henüz netleşmedi</option>
-            <option>100.000 ₺ altı</option>
-            <option>100.000 – 300.000 ₺</option>
-            <option>300.000 – 750.000 ₺</option>
-            <option>750.000 ₺ üzeri</option>
-          </select>
-        </div>
-      </div>
-
-      <fieldset>
-        <legend class="f-legend">Ne lazım?</legend>
-        <div class="chips">
-          <label class="chip"><input type="checkbox" name="hizmet" value="kimlik"><span>Kurumsal kimlik</span></label>
-          <label class="chip"><input type="checkbox" name="hizmet" value="kreatif"><span>Kreatif tasarım</span></label>
-          <label class="chip"><input type="checkbox" name="hizmet" value="reklam"><span>Dijital reklam</span></label>
-          <label class="chip"><input type="checkbox" name="hizmet" value="produksiyon"><span>Prodüksiyon</span></label>
-          <label class="chip"><input type="checkbox" name="hizmet" value="sosyal"><span>Sosyal medya</span></label>
-        </div>
-      </fieldset>
-
-      <div class="f">
-        <label for="ozet">Kısaca proje</label>
-        <textarea id="ozet" name="ozet" placeholder="Ne yapmak istiyorsun, ne zamana yetişmesi lazım?"></textarea>
-      </div>
-
-      <button class="btn btn--black" type="submit">Gönder</button>
-      <p class="form__msg" id="msg" role="status"></p>
-    </form>
-  </div>
-</section>
-
-</main>
-
-<footer class="foot">
-  <div class="foot__in">
-    <small>© 2026 Pikselmikser · Kreatif dijital ajans, İstanbul</small>
-    <nav class="foot__nav" aria-label="Alt menü">
-      <a href="#hizmetler">Hizmetler</a>
-      <a href="#isler">İşler</a>
-      <a href="#sss">SSS</a>
-      <a href="#iletisim">İletişim</a>
-    </nav>
+<footer class="ft">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="img/logo.png" alt="PI MI logo"><span>Piksel Mikser</span></a>
+    <span>İstanbul · <a href="mailto:pikselmikser@gmail.com">pikselmikser@gmail.com</a> · <a href="https://instagram.com/pikselmikser" target="_blank" rel="noopener">@pikselmikser</a></span>
+    <span class="ft-l"><a href="kvkk.html">KVKK Aydınlatma Metni</a><a href="cerez.html">Çerez Politikası</a></span>
   </div>
 </footer>
-
-<!-- ===== SEO: yapılandırılmış veri ===== -->
-<script type="application/ld+json">
-{
-  "@context":"https://schema.org",
-  "@type":"ProfessionalService",
-  "@id":"https://pikselmikser.com/#ajans",
-  "name":"Pikselmikser",
-  "description":"Kurumsal kimlik, kreatif tasarım, dijital reklam, prodüksiyon ve sosyal medya hizmetleri sunan İstanbul merkezli kreatif dijital ajans.",
-  "url":"https://pikselmikser.com/",
-  "email":"merhaba@pikselmikser.com",
-  "telephone":"+90-212-000-0000",
-  "priceRange":"₺₺",
-  "address":{
-    "@type":"PostalAddress",
-    "streetAddress":"Bomonti",
-    "addressLocality":"Şişli",
-    "addressRegion":"İstanbul",
-    "addressCountry":"TR"
-  },
-  "areaServed":{"@type":"Country","name":"Türkiye"},
-  "knowsLanguage":["tr","en"],
-  "hasOfferCatalog":{
-    "@type":"OfferCatalog",
-    "name":"Hizmetler",
-    "itemListElement":[
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Kurumsal kimlik tasarımı"}},
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Kreatif tasarım"}},
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Dijital reklam yönetimi"}},
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Video ve fotoğraf prodüksiyonu"}},
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Sosyal medya yönetimi"}}
-    ]
-  }
-}
-</script>
-
-<script type="application/ld+json">
-{
-  "@context":"https://schema.org",
-  "@type":"FAQPage",
-  "mainEntity":[
-    {"@type":"Question","name":"Kurumsal kimlik çalışması ne kadar sürüyor?","acceptedAnswer":{"@type":"Answer","text":"Logo, renk, tipografi ve marka kılavuzunu kapsayan bir kimlik çalışması genelde 4–6 hafta sürüyor. Kapsam genişse 8 haftaya çıkabiliyor. İlk sunum ikinci haftada yapılıyor."}},
-    {"@type":"Question","name":"Sadece tek bir hizmet alabilir miyim?","acceptedAnswer":{"@type":"Answer","text":"Evet. Sadece logo, sadece reklam yönetimi ya da sadece çekim için de çalışıyoruz."}},
-    {"@type":"Question","name":"Bütçe aralığı nasıl belirleniyor?","acceptedAnswer":{"@type":"Answer","text":"İşin kapsamına göre değişiyor. Görüşmeden sonra kalem kalem ayrılmış bir teklif gönderiliyor."}},
-    {"@type":"Question","name":"İstanbul dışındaki markalarla çalışıyor musunuz?","acceptedAnswer":{"@type":"Answer","text":"Evet. Türkiye'nin her yerinden ve yurt dışından markalarla uzaktan çalışıyoruz. Prodüksiyon işlerinde çekim için aynı şehirde buluşmak gerekiyor."}},
-    {"@type":"Question","name":"Projenin sonunda dosyaların tamamı bizde mi kalıyor?","acceptedAnswer":{"@type":"Answer","text":"Evet. Tüm kaynak dosyalar, yazı tipi lisans bilgileri ve marka kılavuzu teslimde markaya geçiyor."}}
-  ]
-}
-</script>
-
 <script>
-/* ---------- Hero piksel ızgarası ---------- */
-(function(){
-  var c = document.getElementById('grid');
-  if(!c) return;
-  var ctx = c.getContext('2d');
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var CELL = 24, cols = 0, rows = 0, cells = [], px = -999, py = -999, raf;
-
-  function build(){
-    var r = c.parentElement.getBoundingClientRect();
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    c.width = r.width * dpr; c.height = r.height * dpr;
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    cols = Math.ceil(r.width / CELL); rows = Math.ceil(r.height / CELL);
-    cells = [];
-    for(var y=0;y<rows;y++) for(var x=0;x<cols;x++){
-      cells.push({x:x,y:y,v: Math.random() < 0.05 ? 0.25 + Math.random()*0.3 : 0});
-    }
-    draw();
-  }
-
-  function draw(){
-    var w = c.width, h = c.height;
-    ctx.clearRect(0,0,w,h);
-    for(var i=0;i<cells.length;i++){
-      var cell = cells[i];
-      var cx = cell.x*CELL + CELL/2, cy = cell.y*CELL + CELL/2;
-      var glow = 0;
-      if(!reduce){
-        var d = Math.hypot(cx-px, cy-py);
-        if(d < 130) glow = (1 - d/130) * 0.9;
-      }
-      var v = Math.max(cell.v, glow);
-      if(v > 0.02){
-        ctx.fillStyle = glow > cell.v ? 'rgba(232,148,13,' + v + ')' : 'rgba(232,57,42,' + v*0.55 + ')';
-        ctx.fillRect(cell.x*CELL+1, cell.y*CELL+1, CELL-3, CELL-3);
-      } else {
-        ctx.fillStyle = 'rgba(255,255,255,0.045)';
-        ctx.fillRect(cell.x*CELL+1, cell.y*CELL+1, CELL-3, CELL-3);
-      }
-    }
-  }
-
-  function onMove(e){
-    var r = c.getBoundingClientRect();
-    px = e.clientX - r.left; py = e.clientY - r.top;
-    if(!raf) raf = requestAnimationFrame(function(){ raf = null; draw(); });
-  }
-
-  build();
-  window.addEventListener('resize', build);
-  if(!reduce){
-    window.addEventListener('mousemove', onMove, {passive:true});
-    window.addEventListener('mouseleave', function(){ px = py = -999; draw(); });
-  }
-})();
-
-/* ---------- İşler kartlarında rastgele piksel gecikmesi ---------- */
-document.querySelectorAll('.case__art').forEach(function(art){
-  art.querySelectorAll('i').forEach(function(i){
-    i.style.transitionDelay = (Math.random()*0.28).toFixed(2) + 's';
-  });
-});
-
-/* ---------- Form ---------- */
-(function(){
-  var form = document.getElementById('brief'), msg = document.getElementById('msg');
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var ad = form.ad.value.trim(), mail = form.mail.value.trim();
-    if(!ad || mail.indexOf('@') < 1){
-      msg.textContent = 'Ad ve geçerli bir e-posta gerekiyor.';
-      msg.className = 'form__msg on'; msg.style.background = 'var(--white)';
-      return;
-    }
-    msg.textContent = 'Aldık. İki iş günü içinde dönüyoruz. (Demo: form henüz bir yere gönderilmiyor.)';
-    msg.className = 'form__msg on'; msg.style.background = 'var(--warm)';
-    form.reset();
-  });
-})();
+(function(){var el=document.getElementById('sayac');if(!el)return;var son=new Date('2027-01-01T00:00:00+03:00');
+function t(){var f=son-new Date();if(f<=0){document.getElementById('kampanya').hidden=true;return}
+var g=Math.floor(f/864e5),s=Math.floor(f%864e5/36e5),d=Math.floor(f%36e5/6e4);var b=el.querySelectorAll('b');b[0].textContent=g;b[1].textContent=s;b[2].textContent=d}
+t();setInterval(t,3e4)})();
 </script>
+
+
+<script src="js/site.js" defer></script>
 </body>
 </html>
