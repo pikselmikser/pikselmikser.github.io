@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kadraj Stüdyo konsept site</title>
+<meta name="claude:search" content="Bir fotoğraf ve video stüdyosu için konsept site: koyu tema, dev büyük harfli başlık, üstte Teklif Al ve telefon, hizmet kartları, filtrelenebilir portfolyo ızgarası, çalışma süreci, fiyatlı paketler ile vesikalık randevusu ve WhatsApp'a giden teklif formu. Kömür siyahı zemin, beyaz tipografi ve kırmızı kayıt noktası vurgusu.">
+<link rel="stylesheet" href="../../css/ornek-fonts.css">
+<style>
+:root{color-scheme:dark;--bg:#0e0e0f;--ink:#f4f4f2;--rec:#ff3b30;--card:#18181a;--line:#2c2c2f;--mute:#a3a3a0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-weight:900;line-height:.96;margin:0;text-transform:uppercase;letter-spacing:-.01em}
+h2{font-size:clamp(38px,5.5vw,72px)}
+a{color:inherit}button{font:inherit;color:inherit}
+.band{padding-block:clamp(44px,6vw,100px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1280px;margin:auto}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin-bottom:14px}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--rec)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;font-weight:600;text-decoration:none;border:1px solid var(--ink);background:none;cursor:pointer;font-size:15px;letter-spacing:.04em;text-transform:uppercase}
+.btn.rec{background:var(--rec);border-color:var(--rec);color:#fff}
+.btn.wa{background:#25d366;border-color:#25d366;color:#0b2e17}
+.note{font-size:13px;color:var(--mute)}
+:focus-visible{outline:2px solid var(--rec);outline-offset:2px}
+input,select,textarea{font:16px Inter,sans-serif;min-height:48px;padding:10px 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:96px;resize:vertical}
+label{display:grid;gap:6px;font-weight:500}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:#0e0e0fe6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:24px;min-height:68px;padding-inline:max(5vw,16px)}
+.logo{font:900 22px Archivo,sans-serif;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px;letter-spacing:.04em}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--rec);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+header nav{display:flex;gap:22px;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+header nav a{text-decoration:none;color:var(--mute)}header nav a:hover{color:var(--ink)}
+.tel{text-decoration:none;font-weight:600}
+@media(max-width:960px){header nav,.tel{display:none}}
+</style>
+<header><div class="wrap">
+  <a class="logo" href="#top"><i></i>KADRAJ STÜDYO</a>
+  <nav><a href="#hizmet">Hizmetler</a><a href="#portfolyo">Portfolyo</a><a href="#paket">Fiyatlar</a><a href="#teklif">İletişim</a></nav>
+  <a class="tel" href="tel:05555555555">0 5XX XXX XX XX</a>
+  <a class="btn rec" style="min-height:42px;white-space:nowrap;padding:0 16px" href="#teklif">Teklif al</a>
+</div></header>
+
+<style>
+.hero{position:relative;overflow:hidden}
+.hero .lens{position:absolute;right:-12vw;top:50%;translate:0 -50%;width:min(70vw,900px);opacity:.55;pointer-events:none}
+.hero .wrap{position:relative}
+.hero h1{font-size:clamp(40px,9.5vw,140px);max-width:11ch;overflow-wrap:anywhere}
+.hero h1 em{font-style:normal;-webkit-text-stroke:2px var(--ink);color:transparent}
+.hero p{max-width:52ch;color:var(--mute);font-size:clamp(16px,1.5vw,18px);margin:24px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.checks{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:8px;font-size:15px}
+.checks li::before{content:"✓";color:var(--rec);font-weight:700;margin-right:10px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:clamp(40px,6vw,72px)}
+.stats div{background:var(--bg);padding:20px}
+.stats b{display:block;font:900 clamp(28px,3.4vw,44px) Archivo,sans-serif}
+.stats span{color:var(--mute);font-size:14px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .lens{opacity:.25;right:-40vw}}
+</style>
+<section class="hero band" id="top">
+  <svg class="lens" viewBox="0 0 600 600" aria-hidden="true"><defs><radialGradient id="g1"><stop offset="0" stop-color="#3a4c6e"/><stop offset=".55" stop-color="#121722"/><stop offset="1" stop-color="#050608"/></radialGradient></defs>
+    <circle cx="300" cy="300" r="290" fill="#111"/><circle cx="300" cy="300" r="250" fill="#1b1b1d" stroke="#2a2a2d" stroke-width="10"/><circle cx="300" cy="300" r="205" fill="#0a0a0b"/><circle cx="300" cy="300" r="170" fill="url(#g1)"/>
+    <circle cx="300" cy="300" r="70" fill="#020203"/><ellipse cx="245" cy="235" rx="52" ry="26" fill="#fff" opacity=".35" transform="rotate(-35 245 235)"/><circle cx="360" cy="360" r="12" fill="#fff" opacity=".2"/><circle cx="300" cy="300" r="250" fill="none" stroke="#ff3b30" stroke-width="2" stroke-dasharray="4 14" opacity=".6"/></svg>
+  <div class="wrap">
+    <span class="eyebrow">İstanbul merkezli · Beyoğlu stüdyo</span>
+    <h1>Profesyonel fotoğraf <em>&amp; video</em></h1>
+    <p>Vesikalıktan ürün çekimine, portreden kurumsal tanıtım filmine kadar tüm süreci tek ekip yönetiyor: planlama, çekim, rötuş ve teslim.</p>
+    <div class="cta"><a class="btn rec" href="#teklif">Projenizi anlatın</a><a class="btn" href="#portfolyo">İşlerimizi inceleyin</a></div>
+    <ul class="checks"><li>Vesikalık ve biyometrik 10 dakikada teslim</li><li>Ürün çekimi 2 iş gününde, e-ticaret ölçülerinde</li><li>Teklif formuna aynı gün dönüş</li></ul>
+    <div class="stats"><div><b>10 dk</b><span>vesikalık teslim</span></div><div><b>2 gün</b><span>ürün çekimi teslim</span></div><div><b>4K</b><span>video çekim</span></div><div><b>7/24</b><span>WhatsApp'tan teklif</span></div></div>
+  </div>
+</section>
+
+<style>
+#hizmet{background:var(--card)}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:28px}
+.svc article{background:var(--card);padding:26px;display:flex;flex-direction:column;gap:10px;min-height:230px}
+.svc .n{font:900 14px Archivo;color:var(--rec);letter-spacing:.1em}
+.svc h3{font-size:26px}
+.svc p{color:var(--mute);margin:0;flex:1}
+.svc a{font-size:14px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;font-weight:600}
+@media(max-width:900px){.svc{grid-template-columns:1fr}}
+</style>
+<section class="band" id="hizmet"><div class="wrap">
+  <span class="eyebrow">Hizmetler</span>
+  <h2>Ne çekiyoruz?</h2>
+  <div class="svc" id="svc"></div>
+</div></section>
+
+<style>
+.flt{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.flt button{border:1px solid var(--line);background:none;min-height:42px;padding:0 16px;cursor:pointer;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.flt button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;gap:10px;margin-top:20px}
+.pf figure{margin:0;position:relative;overflow:hidden}
+.pf figure.big{grid-column:span 2;grid-row:span 2}
+.pf figure.tall{grid-row:span 2}
+.pf svg{width:100%;height:100%;display:block}
+.pf figcaption{position:absolute;left:0;right:0;bottom:0;padding:12px 14px;background:linear-gradient(transparent,#000a);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:860px){.pf{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:170px}}
+</style>
+<section class="band" id="portfolyo"><div class="wrap">
+  <span class="eyebrow">Portfolyo</span>
+  <h2>Seçilmiş işler</h2>
+  <div class="flt" id="flt"></div>
+  <div class="pf" id="pf"></div>
+  <p class="note">Görseller temsilidir; gerçek sitede stüdyonun kendi çekimleri yer alır.</p>
+</div></section>
+
+<style>
+#surec{background:var(--card)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:28px;counter-reset:s;list-style:none;padding:0}
+.steps li{border-top:2px solid var(--line);padding-top:18px}
+.steps li::before{counter-increment:s;content:"0" counter(s);display:block;font:900 44px Archivo;color:var(--rec)}
+.steps b{display:block;font-size:19px;margin:4px 0}
+.steps span{color:var(--mute);font-size:15px}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="surec"><div class="wrap">
+  <span class="eyebrow">Süreç</span>
+  <h2>Nasıl çalışıyoruz?</h2>
+  <ol class="steps"><li><b>Brif</b><span>İhtiyacını formdan ya da WhatsApp'tan yaz, aynı gün dönelim.</span></li><li><b>Teklif ve plan</b><span>Kapsam, tarih ve fiyat netleşir; çekim günü planlanır.</span></li><li><b>Çekim</b><span>Stüdyoda ya da mekânında, ışık ve ekipman bizden.</span></li><li><b>Rötuş ve teslim</b><span>Seçilen kareler düzenlenip online galeriyle teslim edilir.</span></li></ol>
+</div></section>
+
+<style>
+.pk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.p{background:var(--card);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:8px}
+.p.hot{border-color:var(--rec)}
+.p h3{font-size:22px}
+.p .pr{font:900 36px Archivo}
+.p .pr small{font:400 14px Inter;color:var(--mute);text-transform:none}
+.p ul{margin:4px 0 14px;padding-left:18px;color:var(--mute);flex:1}
+@media(max-width:960px){.pk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pk{grid-template-columns:1fr}}
+</style>
+<section class="band" id="paket"><div class="wrap">
+  <span class="eyebrow">Fiyatlar</span>
+  <h2>Paketler</h2>
+  <div class="pk" id="pk"></div>
+  <p class="note">Paketler ve fiyatlar örnektir.</p>
+</div></section>
+
+<style>
+#teklif{background:var(--card)}
+.two{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px)}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+form{display:grid;gap:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+.hours{list-style:none;padding:0;margin:18px 0}
+.hours li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+.hours li.today{color:var(--rec)}
+.hours li.today span:first-child::after{content:" · bugün"}
+</style>
+<section class="band" id="teklif"><div class="wrap two">
+  <div>
+    <span class="eyebrow">İletişim</span>
+    <h2>Teklif alın</h2>
+    <p style="color:var(--mute)">Formu doldurun, mesajınız WhatsApp'ta hazır gelsin. Vesikalık ve biyometrik için randevu gerekmez, çalışma saatlerinde uğramanız yeterli.</p>
+    <ul class="hours" id="hours"></ul>
+    <p>Örnek Mah. Işık Sok. No: 3, Beyoğlu / İstanbul<br>Tel: 0 5XX XXX XX XX</p>
+  </div>
+  <form id="f">
+    <label>Hizmet<select id="svcSel"></select></label>
+    <div class="row2"><label>Tarih<input type="date" id="day"></label><label>Bütçe aralığı<select id="bud"><option>Belirsiz</option><option>2.500 ₺ altı</option><option>2.500 – 10.000 ₺</option><option>10.000 – 30.000 ₺</option><option>30.000 ₺ üzeri</option></select></label></div>
+    <label>Adınız / firmanız<input id="nm" autocomplete="name" placeholder="Ad soyad ya da firma"></label>
+    <label>Projeyi kısaca anlatın<textarea id="msg" placeholder="Örn. 25 ürünlük beyaz fon e-ticaret çekimi"></textarea></label>
+    <button class="btn rec" type="submit">Teklif iste</button>
+    <div id="out"></div>
+  </form>
+</div></section>
+
+<style>
+footer{padding-bottom:96px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;align-items:center}
+.fwa{position:fixed;right:20px;bottom:20px;z-index:15;display:flex;align-items:center;gap:8px;background:#25d366;color:#0b2e17;padding:12px 18px;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:0 6px 20px #0006;font-size:14px;letter-spacing:.06em}
+.bar{position:fixed;left:0;right:0;bottom:0;display:none;grid-template-columns:1fr 1fr 1.3fr;z-index:15}
+.bar a{text-align:center;padding:15px 0;text-decoration:none;font-weight:600;background:#222;color:#fff;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.bar a:last-child{background:var(--rec)}
+@media(max-width:700px){.bar{display:grid}.fwa{display:none}}
+</style>
+<footer class="band"><div class="wrap">
+  <b style="font:900 20px Archivo,sans-serif;letter-spacing:.04em">KADRAJ STÜDYO</b>
+  <span class="note">Bu sayfa örnek bir konsept tasarımdır; işletme bilgileri temsilidir. Tasarım: <a href="../../index.html" style="color:inherit;text-decoration:underline">Piksel Mikser</a></span>
+</div></footer>
+<a class="fwa" href="#wa-demo">WHATSAPP</a>
+<nav class="bar"><a href="tel:05555555555">Ara</a><a href="#portfolyo">İşler</a><a href="#teklif">Teklif al</a></nav>
+
+<script>
+{
+const $=i=>document.getElementById(i),WA='#wa-demo?text=';
+const S=[["Vesikalık & biyometrik","Pasaport, vize, ehliyet ve kimlik ölçülerinde; dijital kopya dahil, 10 dakikada teslim."],["Ürün & e-ticaret","Beyaz fon, ambiyans ve detay çekimleri; pazaryeri ölçülerinde, renk düzeltmeli."],["Portre & aile","Stüdyoda ya da dış mekânda kişisel, çift ve aile çekimleri."],["Kurumsal","Ekip portreleri, ofis ve etkinlik çekimleri, LinkedIn profil fotoğrafları."],["Mekân & menü","Kafe, restoran ve otel için mekân ve yemek fotoğrafları, menü çekimleri."],["Video & reels","Tanıtım filmi, ürün videosu ve sosyal medya için dikey içerik."]];
+$('svc').innerHTML=S.map(([h,p],i)=>`<article><span class="n">0${i+1}</span><h3>${h}</h3><p>${p}</p><a href="#teklif" data-s="${h}">Teklif al →</a></article>`).join('');
+const T=[["urun","Ürün"],["portre","Portre"],["mekan","Mekân"],["kurumsal","Kurumsal"]];
+const shot=(k,a,b)=>{const g=`<defs><linearGradient id="${a.slice(1)+b.slice(1)}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="400" fill="url(#${a.slice(1)+b.slice(1)})"/>`;
+ const m={urun:'<ellipse cx="200" cy="320" rx="110" ry="16" fill="#0003"/><rect x="150" y="140" width="100" height="180" rx="14" fill="#fff" opacity=".9"/><rect x="170" y="110" width="60" height="36" rx="8" fill="#fff" opacity=".8"/>',
+  portre:'<circle cx="200" cy="160" r="62" fill="#0005"/><path d="M90 400c0-80 50-130 110-130s110 50 110 130z" fill="#0005"/>',
+  mekan:'<rect x="40" y="220" width="320" height="16" fill="#0004"/><rect x="70" y="236" width="10" height="120" fill="#0004"/><rect x="320" y="236" width="10" height="120" fill="#0004"/><circle cx="120" cy="90" r="22" fill="#fff6"/><circle cx="280" cy="90" r="22" fill="#fff6"/><path d="M120 0v68M280 0v68" stroke="#fff5" stroke-width="3"/><rect x="170" y="180" width="40" height="40" rx="6" fill="#fff8"/>',
+  kurumsal:'<g fill="#0005"><circle cx="120" cy="170" r="36"/><circle cx="200" cy="150" r="40"/><circle cx="280" cy="170" r="36"/><path d="M60 400c0-80 30-150 60-150s60 70 60 150zM140 400c0-90 30-170 60-170s60 80 60 170zM220 400c0-80 30-150 60-150s60 70 60 150z"/></g>'};
+ return`<svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">${g}${m[k]}</svg>`};
+const W=[["urun","Kozmetik serisi","#e9d8c4","#b68a6a","big"],["portre","Stüdyo portre","#41506b","#141820","tall"],["mekan","Kafe iç mekân","#6b4a33","#2b1d18",""],["kurumsal","Ekip çekimi","#2d3a4a","#0e1218",""],["urun","Takı kataloğu","#1c1c1e","#4a3f35",""],["portre","Aile çekimi","#c9b79c","#7a6a55","tall"],["mekan","Restoran menü","#7a1f1a","#2a0e0c",""],["kurumsal","Konferans","#30333a","#101114",""]];
+let flt='hepsi';
+$('flt').innerHTML=[["hepsi","Tümü"],...T].map(([k,n])=>`<button data-f="${k}" aria-pressed="${k===flt}">${n}</button>`).join('');
+const drawPf=()=>{$('pf').innerHTML=W.filter(w=>flt==='hepsi'||w[0]===flt).map(([k,t,a,b,s])=>`<figure class="${flt==='hepsi'?s:''}">${shot(k,a,b)}<figcaption>${t}</figcaption></figure>`).join('')};
+drawPf();
+$('flt').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;flt=b.dataset.f;$('flt').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawPf()});
+const P=[["Vesikalık","250","4 baskı + dijital",["10 dakikada teslim","Hafif rötuş dahil","Randevusuz"],1],["Biyometrik","300","Pasaport, vize, ehliyet",["Ülke ölçülerine uygun","Dijital kopya","Randevusuz"],0],["Ürün çekimi","1.500","10 ürün, beyaz fon",["E-ticaret ölçüleri","Renk ve gölge düzeltme","2 gün teslim"],0],["Portre / aile","2.500","1 saat stüdyo",["15 rötuşlu kare","2 kıyafet değişimi","Online galeri"],0]];
+$('pk').innerHTML=P.map(([n,p,s,l,h])=>`<div class="p${h?' hot':''}"><h3>${n}</h3><span class="note">${s}</span><div class="pr">${p} ₺<small>'den başlayan</small></div><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${h?' rec':''}" href="#teklif" data-s="${n}">Bunu seç</a></div>`).join('');
+const sel=$('svcSel');sel.innerHTML=[...S.map(s=>s[0]),...P.map(p=>p[0]+' paketi')].map(x=>`<option>${x}</option>`).join('');
+document.addEventListener('click',e=>{const a=e.target.closest('[data-s]');if(!a)return;const v=[...sel.options].find(o=>o.text.startsWith(a.dataset.s));if(v)sel.value=v.text});
+const d=new Date(),pad=n=>String(n).padStart(2,'0');$('day').min=$('day').value=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+$('f').addEventListener('submit',e=>{e.preventDefault();const[y,m,dd]=$('day').value.split('-');
+ const t=`Merhaba, teklif almak istiyorum.\nHizmet: ${sel.value}\nTarih: ${dd}.${m}.${y}\nBütçe: ${$('bud').value}\nAd/firma: ${$('nm').value||'-'}\nDetay: ${$('msg').value||'-'}`;
+ const a=document.createElement('a');a.className='btn wa';a.href=WA+encodeURIComponent(t);a.textContent="Mesaj hazır: WhatsApp'ta aç";$('out').replaceChildren(a)});
+const days=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'],td=d.getDay();
+$('hours').innerHTML=[1,2,3,4,5,6,0].map(i=>`<li class="${i===td?'today':''}"><span>${days[i]}</span><span>${i===0?'Kapalı':'09:30 – 19:30'}</span></li>`).join('');
+}
+</script>
+
+<div id="wademo" hidden style="position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px;font-family:Inter,system-ui,sans-serif">
+ <div style="background:#fff;color:#111;max-width:420px;width:100%;border-radius:14px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.3)">
+  <b style="font-size:17px">Bu bir konsept sitedir</b>
+  <p style="font-size:14px;line-height:1.5;color:#444;margin:8px 0 12px">Gerçek sitede bu mesaj işletmenin WhatsApp hattına hazır olarak gönderilir:</p>
+  <pre id="wademo-t" style="white-space:pre-wrap;background:#e7f8ee;border-radius:10px;padding:12px;font:14px/1.5 Inter,system-ui,sans-serif;margin:0 0 14px;max-height:45vh;overflow:auto"></pre>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button id="wademo-x" style="flex:1;border:0;background:#111;color:#fff;padding:12px;border-radius:10px;font-weight:600;cursor:pointer">Tamam</button><a href="../../index.html#iletisim" style="flex:1;text-align:center;border:2px solid #111;color:#111;padding:10px;border-radius:10px;font-weight:600;text-decoration:none">Bu siteden istiyorum</a></div>
+ </div>
+</div>
+<script>
+(function(){var d=document.getElementById('wademo'),t=document.getElementById('wademo-t');
+function show(h){var q=h.split('?text=')[1];t.textContent=q?decodeURIComponent(q):'Merhaba, bilgi almak istiyorum.';d.hidden=false;d.style.display='flex'}
+function hide(){d.hidden=true;d.style.display='none'}
+document.getElementById('wademo-x').onclick=hide;d.addEventListener('click',function(e){if(e.target===d)hide()});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#wa-demo"]');if(a){e.preventDefault();e.stopPropagation();show(a.getAttribute('href'))}},true);
+window.addEventListener('hashchange',function(){if(location.hash.indexOf('#wa-demo')===0){show(location.hash);history.replaceState(null,'',location.pathname)}});
+})();
+</script>
+</body>
+</html>
