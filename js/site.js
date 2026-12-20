@@ -64,17 +64,31 @@
   w.className = 'sans';
   w.innerHTML =
     '<div class="sans-p" id="sans-p" role="dialog" aria-label="Pimi – yardım asistanı" hidden>' +
-      '<div class="sans-ust"><img src="' + kok + 'img/pimi.webp" alt=""><div><b>Pimi</b><span>Piksel Mikser asistanı</span></div>' +
+      '<div class="sans-ust"><img src="' + kok + 'img/pimi-uykulu.webp" alt=""><div><b>Pimi</b><span>Piksel Mikser asistanı</span></div>' +
       '<button class="sans-x" type="button" aria-label="Kapat">✕</button></div>' +
       '<div class="sans-akis" id="sans-akis" aria-live="polite"></div>' +
       '<div class="sans-sec" id="sans-sec"></div>' +
       '<p class="sans-not">Hazır yanıtlar verir; yazdıklarınızı kaydetmez ve hiçbir yere göndermez.</p>' +
     '</div>' +
     '<button class="sans-b" type="button" aria-label="Yardım asistanını aç" aria-controls="sans-p" aria-expanded="false">' +
-      '<span class="sans-baloncuk">Nasıl yardımcı olabilirim?</span><img src="' + kok + 'img/pimi.webp" alt=""></button>';
+      '<span class="sans-baloncuk">Nasıl yardımcı olabilirim?</span><img src="' + kok + 'img/pimi-uykulu.webp" alt=""></button>';
   document.body.appendChild(w);
 
   var p = w.querySelector('#sans-p'), b = w.querySelector('.sans-b'), akis = w.querySelector('#sans-akis'), sec = w.querySelector('#sans-sec');
+
+  // Pimi'nin ruh halleri: uykulu, mutlu, sorgulu, uzgun
+  var yuzler = w.querySelectorAll('img'), simdiki = 'uykulu', zaman = null, soruldu = false;
+  ['mutlu', 'sorgulu', 'uzgun'].forEach(function (k) { var i = new Image(); i.src = kok + 'img/pimi-' + k + '.webp'; });
+  function ruh(k, sure, sonra) {
+    clearTimeout(zaman);
+    if (k !== simdiki) {
+      simdiki = k;
+      yuzler.forEach(function (i) { i.src = kok + 'img/pimi-' + k + '.webp'; i.classList.remove('zipla'); void i.offsetWidth; i.classList.add('zipla'); });
+    }
+    if (sure) zaman = setTimeout(function () { ruh(sonra); }, sure);
+  }
+  b.addEventListener('mouseenter', function () { if (p.hidden) ruh('mutlu'); });
+  b.addEventListener('mouseleave', function () { if (p.hidden) ruh('uykulu', 0); });
 
   function mesaj(metin, kim, linkler) {
     var m = document.createElement('div');
@@ -97,21 +111,42 @@
     Object.keys(cevaplar).forEach(function (k) {
       var x = document.createElement('button'); x.type = 'button'; x.textContent = cevaplar[k].s;
       x.onclick = function () {
-        mesaj(cevaplar[k].s, 'ben');
-        setTimeout(function () { mesaj(cevaplar[k].c, 'o', cevaplar[k].l); }, 280);
+        mesaj(cevaplar[k].s, 'ben'); soruldu = true;
+        setTimeout(function () { mesaj(cevaplar[k].c, 'o', cevaplar[k].l); ruh('mutlu', 4000, 'sorgulu'); }, 280);
       };
       sec.appendChild(x);
     });
   }
   var ilk = true;
   function ac() {
-    p.hidden = false; b.setAttribute('aria-expanded', 'true'); w.classList.add('acik');
+    p.hidden = false; b.setAttribute('aria-expanded', 'true'); w.classList.add('acik'); ruh('sorgulu');
     if (ilk) { ilk = false; mesaj('Merhaba, ben Pimi! Size nasıl yardımcı olabilirim? Aşağıdan bir konu seçin.', 'o'); secenekler(); }
   }
-  function kapa() { p.hidden = true; b.setAttribute('aria-expanded', 'false'); w.classList.remove('acik'); }
+  function kapa() {
+    p.hidden = true; b.setAttribute('aria-expanded', 'false'); w.classList.remove('acik');
+    if (soruldu) ruh('mutlu', 2500, 'uykulu'); else ruh('uzgun', 2500, 'uykulu');
+    soruldu = false;
+  }
   b.onclick = function () { p.hidden ? ac() : kapa(); };
   w.querySelector('.sans-x').onclick = kapa;
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !p.hidden) kapa(); });
-  setTimeout(function () { w.classList.add('selam'); }, 2500);
-  setTimeout(function () { w.classList.remove('selam'); }, 11000);
+  setTimeout(function () { w.classList.add('selam'); if (p.hidden) ruh('mutlu'); }, 2500);
+  setTimeout(function () { w.classList.remove('selam'); if (p.hidden) ruh('uykulu'); }, 11000);
+})();
+
+/* ---------- Sabit üst menü ve yukarı çık butonu ---------- */
+(function () {
+  var hd = document.querySelector('.hd');
+  var y = document.createElement('button');
+  y.type = 'button'; y.className = 'yukari'; y.setAttribute('aria-label', 'Sayfanın başına dön');
+  y.innerHTML = '<svg width="22" height="22" viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true"><path fill="#F9B410" d="M5 1h1v1h1v1h1v1h1v1H8V4H7v6H4V4H3v1H2V4h1V3h1V2h1z"/></svg>';
+  y.onclick = function () { window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  document.body.appendChild(y);
+  function bak() {
+    var s = window.scrollY;
+    if (hd) hd.classList.toggle('yapis', s > 40);
+    y.classList.toggle('gor', s > 700);
+  }
+  window.addEventListener('scroll', bak, { passive: true });
+  bak();
 })();
