@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /teklif/
 
 Sitemap: https://pikselmikser.com/sitemap.xml
