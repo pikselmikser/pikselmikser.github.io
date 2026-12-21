@@ -435,3 +435,5 @@ a.ilt-a:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--turuncu)
 /* görseller çerçeve oranında hazırlandıysa iç boşluk yok */
 .pj-tam .ck,.pj-tam .sn-g{padding:0}
 .pj-tam .ck img{object-fit:cover}
+
+.pj-hero .pj-site{margin-top:28px;background:var(--beyaz);color:var(--koyu)}
